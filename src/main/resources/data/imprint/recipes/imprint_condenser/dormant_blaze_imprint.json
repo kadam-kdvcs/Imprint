@@ -1,0 +1,18 @@
+{
+  "type": "imprint:imprint_condenser",
+  "ingredients": [
+    {
+      "item": "imprint:blaze_imprint_fragment",
+      "count": 24
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "count": 3
+    }
+  ],
+  "output": {
+    "item": "imprint:dormant_blaze_imprint",
+    "count": 1
+  },
+  "maxProgress": 180
+}

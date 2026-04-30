@@ -1,0 +1,14 @@
+{
+  "type": "imprint:add_item",
+  "chance": 0.22,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/skeleton"
+    }
+  ],
+  "item": "imprint:skeleton_imprint_fragment",
+  "lootingChanceBonusPerLevel": 0.06,
+  "lootingCountBonusChancePerLevel": 0.2,
+  "maxCount": 2
+}

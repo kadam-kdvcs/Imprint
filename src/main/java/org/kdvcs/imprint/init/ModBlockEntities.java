@@ -1,0 +1,29 @@
+package org.kdvcs.imprint.init;
+
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import org.kdvcs.imprint.Imprint;
+import org.kdvcs.imprint.blockentity.ImprintCondenserBlockEntity;
+
+public class ModBlockEntities {
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Imprint.MODID);
+
+    public static final RegistryObject<BlockEntityType<ImprintCondenserBlockEntity>>
+            IMPRINT_CONDENSER_BE =
+            BLOCK_ENTITIES.register("imprint_condenser_be", () ->
+
+                    BlockEntityType.Builder.of(
+                            ImprintCondenserBlockEntity::new,
+                            ModBlocks.IMPRINT_CONDENSER.get()
+                    ).build(null)
+            );
+
+    public static void register(IEventBus eventBus) {
+        BLOCK_ENTITIES.register(eventBus);
+    }
+}

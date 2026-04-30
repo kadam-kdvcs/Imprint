@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "imprint:item/dormant_skeleton_imprint"
+  }
+}

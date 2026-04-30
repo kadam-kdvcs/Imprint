@@ -1,0 +1,18 @@
+{
+  "type": "imprint:imprint_condenser",
+  "ingredients": [
+    {
+      "item": "imprint:shulker_imprint_fragment",
+      "count": 16
+    },
+    {
+      "item": "minecraft:popped_chorus_fruit",
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "imprint:dormant_shulker_imprint",
+    "count": 1
+  },
+  "maxProgress": 250
+}

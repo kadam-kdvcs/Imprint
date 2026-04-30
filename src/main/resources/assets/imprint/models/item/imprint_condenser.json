@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "imprint:block/imprint_condenser",
+    "south": "imprint:block/machine_casing",
+    "east":  "imprint:block/machine_casing",
+    "west":  "imprint:block/machine_casing",
+    "up":    "imprint:block/machine_top",
+    "down":  "imprint:block/machine_bottom",
+    "particle": "imprint:block/imprint_condenser"
+  }
+}

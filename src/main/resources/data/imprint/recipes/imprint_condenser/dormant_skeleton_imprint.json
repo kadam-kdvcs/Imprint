@@ -1,0 +1,18 @@
+{
+  "type": "imprint:imprint_condenser",
+  "ingredients": [
+    {
+      "item": "imprint:skeleton_imprint_fragment",
+      "count": 32
+    },
+    {
+      "item": "minecraft:bone",
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "imprint:dormant_skeleton_imprint",
+    "count": 1
+  },
+  "maxProgress": 85
+}

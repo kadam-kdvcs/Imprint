@@ -1,0 +1,14 @@
+{
+  "type": "imprint:add_item",
+  "chance": 0.72,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/shulker"
+    }
+  ],
+  "item": "imprint:shulker_imprint_fragment",
+  "lootingChanceBonusPerLevel": 0.05,
+  "lootingCountBonusChancePerLevel": 0.25,
+  "maxCount": 2
+}

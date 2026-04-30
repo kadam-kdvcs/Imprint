@@ -1,0 +1,14 @@
+{
+  "type": "imprint:add_item",
+  "chance": 0.78,
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/ghast"
+    }
+  ],
+  "item": "imprint:ghast_imprint_fragment",
+  "lootingChanceBonusPerLevel": 0.1,
+  "lootingCountBonusChancePerLevel": 0.3,
+  "maxCount": 2
+}

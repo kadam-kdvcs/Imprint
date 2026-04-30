@@ -1,0 +1,18 @@
+{
+  "type": "imprint:imprint_condenser",
+  "ingredients": [
+    {
+      "item": "imprint:wither_skeleton_imprint_fragment",
+      "count": 36
+    },
+    {
+      "tag": "minecraft:coals",
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "imprint:dormant_wither_skeleton_imprint",
+    "count": 1
+  },
+  "maxProgress": 130
+}

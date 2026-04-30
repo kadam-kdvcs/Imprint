@@ -1,0 +1,12 @@
+{
+  "entries": [
+    "imprint:zombie_imprint_fragment",
+    "imprint:ghast_imprint_fragment",
+    "imprint:creeper_imprint_fragment",
+    "imprint:blaze_imprint_fragment",
+    "imprint:skeleton_imprint_fragment",
+    "imprint:shulker_imprint_fragment",
+    "imprint:wither_skeleton_imprint_fragment"
+  ],
+  "replace": false
+}

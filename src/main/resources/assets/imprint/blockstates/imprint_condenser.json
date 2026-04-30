@@ -1,0 +1,51 @@
+{
+  "variants": {
+    "facing=north,formed=false,working=false": {
+      "model": "imprint:block/imprint_condenser"
+    },
+    "facing=east,formed=false,working=false": {
+      "model": "imprint:block/imprint_condenser",
+      "y": 90
+    },
+    "facing=south,formed=false,working=false": {
+      "model": "imprint:block/imprint_condenser",
+      "y": 180
+    },
+    "facing=west,formed=false,working=false": {
+      "model": "imprint:block/imprint_condenser",
+      "y": 270
+    },
+
+    "facing=north,formed=true,working=false": {
+      "model": "imprint:block/imprint_condenser_standby"
+    },
+    "facing=east,formed=true,working=false": {
+      "model": "imprint:block/imprint_condenser_standby",
+      "y": 90
+    },
+    "facing=south,formed=true,working=false": {
+      "model": "imprint:block/imprint_condenser_standby",
+      "y": 180
+    },
+    "facing=west,formed=true,working=false": {
+      "model": "imprint:block/imprint_condenser_standby",
+      "y": 270
+    },
+
+    "facing=north,formed=true,working=true": {
+      "model": "imprint:block/imprint_condenser_working"
+    },
+    "facing=east,formed=true,working=true": {
+      "model": "imprint:block/imprint_condenser_working",
+      "y": 90
+    },
+    "facing=south,formed=true,working=true": {
+      "model": "imprint:block/imprint_condenser_working",
+      "y": 180
+    },
+    "facing=west,formed=true,working=true": {
+      "model": "imprint:block/imprint_condenser_working",
+      "y": 270
+    }
+  }
+}

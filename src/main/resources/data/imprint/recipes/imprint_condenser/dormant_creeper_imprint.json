@@ -1,0 +1,18 @@
+{
+  "type": "imprint:imprint_condenser",
+  "ingredients": [
+    {
+      "item": "imprint:creeper_imprint_fragment",
+      "count": 24
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 5
+    }
+  ],
+  "output": {
+    "item": "imprint:dormant_creeper_imprint",
+    "count": 1
+  },
+  "maxProgress": 100
+}
