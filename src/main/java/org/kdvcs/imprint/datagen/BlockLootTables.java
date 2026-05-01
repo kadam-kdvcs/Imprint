@@ -26,6 +26,9 @@ public class BlockLootTables extends BlockLootSubProvider {
         //dropSelf
         this.dropSelf(ModBlocks.IMPRINT_ASSEMBLY.get());
         this.dropSelf(ModBlocks.IMPRINT_CONDENSER.get());
+        this.dropSelf(ModBlocks.KNOWLEDGE_EXTRACTOR.get());
+        this.dropSelf(ModBlocks.EXPERIENCE_VENT.get());
+        this.dropSelf(ModBlocks.ACCELERATOR.get());
 
     }
 

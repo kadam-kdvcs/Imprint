@@ -20,5 +20,16 @@
   "item.imprint.dormant_skeleton_imprint": "Dormant Skeleton Imprint",
   "item.imprint.dormant_ghast_imprint": "Dormant Ghast Imprint",
   "item.imprint.dormant_creeper_imprint": "Dormant Creeper Imprint",
-  "item.imprint.ember_powder": "Ember Powder"
+  "item.imprint.ember_powder": "Ember Powder",
+  "block.imprint.knowledge_extractor": "Knowledge Extractor",
+  "be.title.knowledge_extractor": "Knowledge Extractor",
+  "fluid_type.imprint.experience_fluid": "Experience",
+  "item.imprint.experience_bucket": "Experience Bucket",
+  "tooltip.imprint.knowledge_extractor.liquid_experience": "Experience: %s / %s mB",
+  "tooltip.imprint.knowledge_extractor.glass_bottle": "Glass Bottle: consumes 250 mB → Bottle o' Enchanting",
+  "tooltip.imprint.knowledge_extractor.bucket": "Bucket: consumes 1000 mB → Experience Bucket",
+  "block.imprint.experience_vent": "Experience Vent",
+  "block.imprint.accelerator": "Accelerator",
+  "suffix.imprint.standard": " (Standard)",
+  "suffix.imprint.multiplier": " (%sx)"
 }

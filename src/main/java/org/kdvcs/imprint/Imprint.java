@@ -6,8 +6,11 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.kdvcs.imprint.fluid.ModFluidTypes;
+import org.kdvcs.imprint.fluid.ModFluids;
 import org.kdvcs.imprint.init.*;
 import org.kdvcs.imprint.loot.ModLootModifiers;
+import org.kdvcs.imprint.network.ModMessages;
 import org.slf4j.Logger;
 
 @Mod(Imprint.MODID)
@@ -26,6 +29,11 @@ public class Imprint {
         ModMenuTypes.register(modEventBus);
         ModRecipeTypes.register(modEventBus);
         ModSounds.register(modEventBus);
+
+        ModFluids.register(modEventBus);
+        ModFluidTypes.register(modEventBus);
+
+        ModMessages.register();
 
         ModLootModifiers.register(modEventBus);
 

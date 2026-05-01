@@ -13,6 +13,7 @@ public class ModSounds {
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Imprint.MODID);
 
     public static final RegistryObject<SoundEvent> IMPRINT_CONDENSER = registerSoundEvents("imprint_condenser");
+    public static final RegistryObject<SoundEvent> KNOWLEDGE_EXTRACTOR = registerSoundEvents("knowledge_extractor");
 
     private static RegistryObject<SoundEvent> registerSoundEvents(String name) {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Imprint.MODID, name)));

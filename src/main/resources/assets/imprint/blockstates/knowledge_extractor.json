@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north,formed=false,working=false": { "model": "imprint:block/knowledge_extractor" },
+    "facing=east,formed=false,working=false": { "model": "imprint:block/knowledge_extractor" },
+    "facing=south,formed=false,working=false": { "model": "imprint:block/knowledge_extractor" },
+    "facing=west,formed=false,working=false": { "model": "imprint:block/knowledge_extractor" },
+
+    "facing=north,formed=false,working=true": { "model": "imprint:block/knowledge_extractor" },
+    "facing=east,formed=false,working=true": { "model": "imprint:block/knowledge_extractor" },
+    "facing=south,formed=false,working=true": { "model": "imprint:block/knowledge_extractor" },
+    "facing=west,formed=false,working=true": { "model": "imprint:block/knowledge_extractor" },
+
+    "facing=north,formed=true,working=false": { "model": "imprint:block/empty" },
+    "facing=east,formed=true,working=false": { "model": "imprint:block/empty" },
+    "facing=south,formed=true,working=false": { "model": "imprint:block/empty" },
+    "facing=west,formed=true,working=false": { "model": "imprint:block/empty" },
+
+    "facing=north,formed=true,working=true": { "model": "imprint:block/empty" },
+    "facing=east,formed=true,working=true": { "model": "imprint:block/empty" },
+    "facing=south,formed=true,working=true": { "model": "imprint:block/empty" },
+    "facing=west,formed=true,working=true": { "model": "imprint:block/empty" }
+  }
+}

@@ -10,6 +10,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.container.menu.ImprintCondenserMenu;
+import org.kdvcs.imprint.container.menu.KnowledgeExtractorMenu;
 
 public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS =
@@ -20,6 +21,11 @@ public class ModMenuTypes {
             IMPRINT_CONDENSER_MENU =
             registerMenuType("imprint_condenser_menu",
                     ImprintCondenserMenu::new);
+
+    public static final RegistryObject<MenuType<KnowledgeExtractorMenu>>
+            KNOWLEDGE_EXTRACTOR_MENU =
+            registerMenuType("knowledge_extractor_menu",
+                    KnowledgeExtractorMenu::new);
 
     //endregion
 

@@ -22,11 +22,17 @@ public class BlockTagGenerator extends BlockTagsProvider {
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.IMPRINT_ASSEMBLY.get(),
-                        ModBlocks.IMPRINT_CONDENSER.get());
+                        ModBlocks.IMPRINT_CONDENSER.get(),
+                        ModBlocks.KNOWLEDGE_EXTRACTOR.get(),
+                        ModBlocks.EXPERIENCE_VENT.get(),
+                        ModBlocks.ACCELERATOR.get());
 
         this.tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .add(ModBlocks.IMPRINT_ASSEMBLY.get(),
-                        ModBlocks.IMPRINT_CONDENSER.get());
+                        ModBlocks.IMPRINT_CONDENSER.get(),
+                        ModBlocks.KNOWLEDGE_EXTRACTOR.get(),
+                        ModBlocks.EXPERIENCE_VENT.get(),
+                        ModBlocks.ACCELERATOR.get());
 
     }
 

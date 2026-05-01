@@ -33,6 +33,9 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new ItemTagGenerator(packOutput, lookupProvider,
                 blockTagGenerator.contentsGetter(), existingFileHelper));
 
+        FluidTagProvider fluidTagGenerator = generator.addProvider(event.includeServer(),
+                new FluidTagProvider(packOutput, lookupProvider, existingFileHelper));
+
         generator.addProvider(event.includeServer(), new GlobalLootModifiersProvider(packOutput));
 
     }

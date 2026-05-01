@@ -49,7 +49,7 @@ public class ImprintCondenserRenderer implements BlockEntityRenderer<ImprintCond
 
         BlockState visualState = ModBlocks.MACHINE_CASING.get().defaultBlockState();
 
-        for (var entry : ImprintCondenserBlockEntity.STRUCTURE.entrySet()) {
+        for (var entry : ImprintCondenserBlockEntity.STRUCTURE.blocks().entrySet()) {
             BlockPos offset = be.rotateOffset(entry.getKey());
 
             poseStack.pushPose();

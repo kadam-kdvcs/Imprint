@@ -7,6 +7,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.recipe.ImprintCondenserRecipe;
+import org.kdvcs.imprint.recipe.KnowledgeExtractorRecipe;
 
 public class ModRecipeTypes {
 
@@ -15,6 +16,9 @@ public class ModRecipeTypes {
 
     public static final RegistryObject<RecipeSerializer<ImprintCondenserRecipe>> IMPRINT_CONDENSER_SERIALIZER =
             SERIALIZERS.register("imprint_condenser", () -> ImprintCondenserRecipe.Serializer.INSTANCE);
+
+    public static final RegistryObject<RecipeSerializer<KnowledgeExtractorRecipe>> KNOWLEDGE_EXTRACTOR_SERIALIZER =
+            SERIALIZERS.register("knowledge_extractor", () -> KnowledgeExtractorRecipe.Serializer.INSTANCE);
 
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);

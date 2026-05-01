@@ -20,5 +20,16 @@
   "item.imprint.dormant_skeleton_imprint": "沉寂的骸骨印记",
   "item.imprint.dormant_ghast_imprint": "沉寂的恶魂印记",
   "item.imprint.dormant_creeper_imprint": "沉寂的爆裂印记",
-  "item.imprint.ember_powder": "余烬残粉"
+  "item.imprint.ember_powder": "余烬残粉",
+  "block.imprint.knowledge_extractor": "知识采撷者",
+  "be.title.knowledge_extractor": "知识采撷者",
+  "fluid_type.imprint.experience_fluid": "知识",
+  "item.imprint.experience_bucket": "知识桶",
+  "tooltip.imprint.knowledge_extractor.liquid_experience": "知识：%s / %s mB",
+  "tooltip.imprint.knowledge_extractor.glass_bottle": "玻璃瓶：消耗 250 mB → 附魔之瓶",
+  "tooltip.imprint.knowledge_extractor.bucket": "桶：消耗 1000 mB → 知识桶",
+  "block.imprint.experience_vent": "知识方石",
+  "block.imprint.accelerator": "效率增幅模块",
+  "suffix.imprint.standard": "（标准）",
+  "suffix.imprint.multiplier": "（%sx）"
 }

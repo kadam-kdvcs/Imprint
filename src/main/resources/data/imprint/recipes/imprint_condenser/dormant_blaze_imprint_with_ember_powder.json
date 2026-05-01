@@ -1,0 +1,18 @@
+{
+  "type": "imprint:imprint_condenser",
+  "ingredients": [
+    {
+      "item": "imprint:blaze_imprint_fragment",
+      "count": 12
+    },
+    {
+      "item": "imprint:ember_powder",
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "imprint:dormant_blaze_imprint",
+    "count": 2
+  },
+  "maxProgress": 95
+}

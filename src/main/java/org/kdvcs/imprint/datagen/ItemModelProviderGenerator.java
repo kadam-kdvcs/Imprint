@@ -16,6 +16,7 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
+import org.kdvcs.imprint.fluid.ModFluids;
 import org.kdvcs.imprint.init.ModItems;
 
 import java.util.LinkedHashMap;
@@ -66,6 +67,7 @@ public class ItemModelProviderGenerator extends ItemModelProvider {
         this.commonItem(ModItems.RESONITE_CRYSTAL_ALLOY_INGOT);
 
         this.commonItem(ModItems.EMBER_POWDER);
+        this.commonItem(ModFluids.EXPERIENCE_BUCKET);
 
 
 

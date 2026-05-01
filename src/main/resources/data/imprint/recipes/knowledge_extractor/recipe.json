@@ -1,0 +1,15 @@
+{
+  "type": "imprint:knowledge_extractor",
+  "input": {
+    "tag": "imprint:enchanted_books"
+  },
+  "output": {
+    "item": "imprint:ember_powder"
+  },
+  "maxProgress": 100,
+  "baseExperience": 250,
+  "experiencePerPoint": 25,
+  "baseOutput": 1,
+  "outputScorePerItem": 8,
+  "maxOutput": 8
+}

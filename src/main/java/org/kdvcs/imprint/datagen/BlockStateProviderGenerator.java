@@ -21,6 +21,8 @@ public class BlockStateProviderGenerator extends BlockStateProvider {
         //blockItem
         blockWithItem(ModBlocks.IMPRINT_ASSEMBLY);
         blockWithItem(ModBlocks.MACHINE_CASING);
+        blockWithItem(ModBlocks.ACCELERATOR);
+        blockWithItem(ModBlocks.EXPERIENCE_VENT);
     }
 
     private void saplingBlock(RegistryObject<Block> blockRegistryObject) {

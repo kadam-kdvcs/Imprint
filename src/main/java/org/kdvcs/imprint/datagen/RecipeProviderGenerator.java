@@ -11,7 +11,6 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.init.ModBlocks;
@@ -38,9 +37,22 @@ public class RecipeProviderGenerator extends RecipeProvider implements IConditio
                 .define('A', Items.AMETHYST_SHARD)
                 .define('B', Items.BLAZE_ROD)
                 .define('C', ModBlocks.IMPRINT_ASSEMBLY.get())
-                .define('D', Items.MAGMA_CREAM)
+                .define('D', ModItems.EMBER_POWDER.get())
                 .define('E', Items.DIAMOND)
                 .define('F', Items.ENDER_EYE)
+                .unlockedBy(getHasName(ModBlocks.IMPRINT_CONDENSER.get()), has(ModBlocks.IMPRINT_CONDENSER.get()))
+                .save(p_251297_);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.KNOWLEDGE_EXTRACTOR.get())
+                .pattern("ABA")
+                .pattern("CDC")
+                .pattern("EFE")
+                .define('A', Items.QUARTZ)
+                .define('B', Items.GRINDSTONE)
+                .define('C', Items.BOOK)
+                .define('D', ModBlocks.IMPRINT_ASSEMBLY.get())
+                .define('E', Items.REDSTONE)
+                .define('F', Items.LAPIS_LAZULI)
                 .unlockedBy(getHasName(ModBlocks.IMPRINT_CONDENSER.get()), has(ModBlocks.IMPRINT_CONDENSER.get()))
                 .save(p_251297_);
 

@@ -6,7 +6,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
+import org.kdvcs.imprint.blockentity.FormedStructurePlaceholderBlockEntity;
 import org.kdvcs.imprint.blockentity.ImprintCondenserBlockEntity;
+import org.kdvcs.imprint.blockentity.KnowledgeExtractorBlockEntity;
 
 public class ModBlockEntities {
 
@@ -22,6 +24,23 @@ public class ModBlockEntities {
                             ModBlocks.IMPRINT_CONDENSER.get()
                     ).build(null)
             );
+
+    public static final RegistryObject<BlockEntityType<KnowledgeExtractorBlockEntity>>
+            KNOWLEDGE_EXTRACTOR_BE =
+            BLOCK_ENTITIES.register("knowledge_extractor_be", () ->
+
+                    BlockEntityType.Builder.of(
+                            KnowledgeExtractorBlockEntity::new,
+                            ModBlocks.KNOWLEDGE_EXTRACTOR.get()
+                    ).build(null)
+            );
+
+    public static final RegistryObject<BlockEntityType<FormedStructurePlaceholderBlockEntity>> FORMED_STRUCTURE_PLACEHOLDER_BE =
+            BLOCK_ENTITIES.register("formed_structure_placeholder_be",
+                    () -> BlockEntityType.Builder.of(
+                            FormedStructurePlaceholderBlockEntity::new,
+                            ModBlocks.FORMED_STRUCTURE_PLACEHOLDER.get()
+                    ).build(null));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

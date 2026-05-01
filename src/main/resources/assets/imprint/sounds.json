@@ -4,5 +4,11 @@
     "sounds": [
       "imprint:imprint_condenser"
     ]
+  },
+  "knowledge_extractor": {
+    "subtitles": "sounds.imprint.knowledge_extractor",
+    "sounds": [
+      "imprint:knowledge_extractor"
+    ]
   }
 }

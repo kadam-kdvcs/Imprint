@@ -9,7 +9,9 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.client.renderer.ImprintCondenserRenderer;
+import org.kdvcs.imprint.client.renderer.KnowledgeExtractorRenderer;
 import org.kdvcs.imprint.container.screen.ImprintCondenserScreen;
+import org.kdvcs.imprint.container.screen.KnowledgeExtractorScreen;
 import org.kdvcs.imprint.init.ModBlockEntities;
 import org.kdvcs.imprint.init.ModMenuTypes;
 
@@ -26,6 +28,10 @@ public class ClientModEvents {
                 ModMenuTypes.IMPRINT_CONDENSER_MENU.get(),
                 ImprintCondenserScreen::new
         );
+        MenuScreens.register(
+                ModMenuTypes.KNOWLEDGE_EXTRACTOR_MENU.get(),
+                KnowledgeExtractorScreen::new
+        );
     }
 
     @SubscribeEvent
@@ -34,5 +40,10 @@ public class ClientModEvents {
                 ModBlockEntities.IMPRINT_CONDENSER_BE.get(),
                 ImprintCondenserRenderer::new
         );
+        BlockEntityRenderers.register(
+                ModBlockEntities.KNOWLEDGE_EXTRACTOR_BE.get(),
+                KnowledgeExtractorRenderer::new
+        );
+
     }
 }

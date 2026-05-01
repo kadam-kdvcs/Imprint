@@ -8,6 +8,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
+import org.kdvcs.imprint.fluid.ModFluids;
 
 public class ModCreativeModeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
@@ -42,6 +43,10 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.EMBER_POWDER.get());
                                 output.accept(ModBlocks.IMPRINT_ASSEMBLY.get());
                                 output.accept(ModBlocks.IMPRINT_CONDENSER.get());
+                                output.accept(ModBlocks.KNOWLEDGE_EXTRACTOR.get());
+                                output.accept(ModBlocks.EXPERIENCE_VENT.get());
+                                output.accept(ModBlocks.ACCELERATOR.get());
+                                output.accept(ModFluids.EXPERIENCE_BUCKET.get());
 
                             })
                             .build());
