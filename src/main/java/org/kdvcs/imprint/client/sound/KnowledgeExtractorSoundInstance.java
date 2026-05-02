@@ -5,7 +5,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 import org.kdvcs.imprint.block.machine.base.AbstractMultiblockMachineBlock;
-import org.kdvcs.imprint.blockentity.KnowledgeExtractorBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.KnowledgeExtractorBlockEntity;
 import org.kdvcs.imprint.init.ModSounds;
 
 public class KnowledgeExtractorSoundInstance extends AbstractTickableSoundInstance {

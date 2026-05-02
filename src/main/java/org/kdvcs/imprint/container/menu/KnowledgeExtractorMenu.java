@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.items.IItemHandler;
-import org.kdvcs.imprint.blockentity.KnowledgeExtractorBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.KnowledgeExtractorBlockEntity;
 import org.kdvcs.imprint.container.menu.base.AbstractMachineMenu;
 import org.kdvcs.imprint.init.ModBlocks;
 import org.kdvcs.imprint.init.ModMenuTypes;

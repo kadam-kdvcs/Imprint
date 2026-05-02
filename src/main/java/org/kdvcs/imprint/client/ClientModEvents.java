@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.client.renderer.ImprintCondenserRenderer;
+import org.kdvcs.imprint.client.renderer.KnowledgeCrystalRenderer;
 import org.kdvcs.imprint.client.renderer.KnowledgeExtractorRenderer;
 import org.kdvcs.imprint.container.screen.ImprintCondenserScreen;
 import org.kdvcs.imprint.container.screen.KnowledgeExtractorScreen;
@@ -44,6 +45,9 @@ public class ClientModEvents {
                 ModBlockEntities.KNOWLEDGE_EXTRACTOR_BE.get(),
                 KnowledgeExtractorRenderer::new
         );
-
+        BlockEntityRenderers.register(
+                ModBlockEntities.KNOWLEDGE_CRYSTAL_BE.get(),
+                KnowledgeCrystalRenderer::new
+        );
     }
 }

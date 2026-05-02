@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import org.kdvcs.imprint.block.machine.base.AbstractMultiblockMachineBlock;
-import org.kdvcs.imprint.blockentity.ImprintCondenserBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.ImprintCondenserBlockEntity;
 import org.kdvcs.imprint.init.ModBlockEntities;
 
 public class ImprintCondenserBlock extends AbstractMultiblockMachineBlock {

@@ -31,5 +31,84 @@
   "block.imprint.experience_vent": "知识方石",
   "block.imprint.accelerator": "效率增幅模块",
   "suffix.imprint.standard": "（标准）",
-  "suffix.imprint.multiplier": "（%sx）"
+  "suffix.imprint.multiplier": "（%sx）",
+
+  "jei.imprint.category.multiblock_structure": "多方块结构",
+
+  "jei.imprint.knowledge_extractor.title": "知识采撷者",
+
+  "jei.imprint.mode.formed": "预览",
+  "jei.imprint.mode.guide": "搭建",
+
+  "jei.imprint.layer": "第 %s 层",
+
+  "jei.imprint.preview.formed_model": "成型模型预览",
+
+  "jei.imprint.knowledge_extractor.formed.desc.1": "显示该多方块结构成型后的整体模型",
+  "jei.imprint.knowledge_extractor.formed.desc.2": "切换到搭建模式可逐层查看结构",
+
+  "jei.imprint.knowledge_extractor.guide.desc.1": "黄色标记的位置可以被替换",
+  "jei.imprint.knowledge_extractor.guide.desc.2": "第 0 层中心为控制器",
+
+  "jei.imprint.knowledge_extractor.replaceable": "该位置可替换为结构模块",
+  "jei.imprint.controller": "控制器",
+
+  "jei.imprint.tooltip.formed_mode": "显示成型后的多方块模型",
+  "jei.imprint.tooltip.guide_mode": "显示逐层搭建指示",
+  "jei.imprint.tooltip.previous_layer": "上一层",
+  "jei.imprint.tooltip.next_layer": "下一层",
+  "jei.imprint.tooltip.alternatives": "可替换为：",
+
+
+  "jei.imprint.knowledge_extractor_info.category": "知识采撷",
+  "jei.imprint.knowledge_extractor_info.title": "知识采撷者",
+
+  "jei.imprint.knowledge_extractor_info.page.overview": "总览",
+  "jei.imprint.knowledge_extractor_info.page.output_rule": "产出规则",
+  "jei.imprint.knowledge_extractor_info.page.bottling": "灌装",
+  "jei.imprint.knowledge_extractor_info.page.modules": "结构模块",
+
+  "jei.imprint.knowledge_extractor_info.short.dynamic_output": "产出由附魔评分动态决定",
+
+  "jei.imprint.knowledge_extractor_info.label.level": "等级越高",
+  "jei.imprint.knowledge_extractor_info.label.rarity": "稀有度越高",
+  "jei.imprint.knowledge_extractor_info.label.accelerator": "效率增幅模块",
+  "jei.imprint.knowledge_extractor_info.label.vent": "知识方石",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.enchanted_book.1": "任意附魔书均可作为输入",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.machine.1": "从附魔书中提取知识，并产出余烬残粉",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.ember_residue.1": "主产物",
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge.1": "副产物；储存在知识槽内",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.score.1": "附魔书的附魔等级与稀有度共同决定附魔评分",
+  "jei.imprint.knowledge_extractor_info.tooltip.score.2": "附魔评分越高，产物出产量越大",
+  "jei.imprint.knowledge_extractor_info.tooltip.score.3": "使用更高品质的附魔书来获取更多产品",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.output_residue.1": "数量受附魔评分影响，但至少出产 1 个",
+  "jei.imprint.knowledge_extractor_info.tooltip.output_knowledge.1": "产量受附魔评分影响，但至少出产 250 mB",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.glass_bottle.1": "手持玻璃瓶点击知识槽可灌装",
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge_250.1": "需要 250 mB",
+  "jei.imprint.knowledge_extractor_info.tooltip.experience_bottle.1": "灌装后得到附魔之瓶",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.bucket.1": "手持桶点击知识槽可灌装",
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge_1000.1": "需要 1000 mB",
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge_bucket.1": "灌装后得到知识桶",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.accelerator.1": "每个效率增幅模块使加工时每 tick 额外推进 1 点进度",
+  "jei.imprint.knowledge_extractor_info.tooltip.accelerator.2": "最多可加装 3 个效率增幅模块（3x）",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.vent.1": "加工完成时可能从方石额外出产经验球",
+  "jei.imprint.knowledge_extractor_info.tooltip.vent.2": "最多可加装 2 个知识方石",
+
+  "jei.imprint.tooltip.previous_page": "上一页",
+  "jei.imprint.tooltip.next_page": "下一页",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge_fluid": "知识",
+
+  "block.imprint.knowledge_crystal": "博学水晶",
+  "message.imprint.knowledge_crystal.charge": "知识能量：%s / %s"
+
 }

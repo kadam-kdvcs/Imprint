@@ -1,4 +1,4 @@
-package org.kdvcs.imprint.blockentity;
+package org.kdvcs.imprint.blockentity.multiblock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

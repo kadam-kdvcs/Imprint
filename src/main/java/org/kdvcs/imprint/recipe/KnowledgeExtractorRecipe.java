@@ -53,6 +53,24 @@ public class KnowledgeExtractorRecipe implements Recipe<SimpleContainer> {
         this.maxOutput = maxOutput;
     }
 
+    public int getDynamicMaxProgress(ItemStack input) {
+        int base = getMaxProgress();
+        int producedExperience = getExperienceAmount(input);
+
+        int tier = Math.max(1, producedExperience / 250);
+
+        double multiplier = switch (tier) {
+            case 1 -> 0.75D;
+            case 2 -> 1.0D;
+            case 3 -> 1.25D;
+            case 4 -> 1.5D;
+            case 5 -> 1.85D;
+            default -> 2.0D + Math.min(1.0D, (tier - 5) * 0.15D);
+        };
+
+        return Math.max(80, (int) (base * multiplier));
+    }
+
     public int getMaxProgress() {
         return maxProgress;
     }

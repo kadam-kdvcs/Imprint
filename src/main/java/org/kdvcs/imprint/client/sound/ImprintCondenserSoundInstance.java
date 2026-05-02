@@ -5,7 +5,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 import org.kdvcs.imprint.block.machine.ImprintCondenserBlock;
-import org.kdvcs.imprint.blockentity.ImprintCondenserBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.ImprintCondenserBlockEntity;
 import org.kdvcs.imprint.init.ModSounds;
 
 public class ImprintCondenserSoundInstance extends AbstractTickableSoundInstance {

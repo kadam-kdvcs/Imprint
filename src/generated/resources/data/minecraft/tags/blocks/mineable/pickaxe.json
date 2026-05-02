@@ -4,6 +4,7 @@
     "imprint:imprint_condenser",
     "imprint:knowledge_extractor",
     "imprint:experience_vent",
-    "imprint:accelerator"
+    "imprint:accelerator",
+    "imprint:knowledge_crystal"
   ]
 }

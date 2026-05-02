@@ -10,6 +10,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
+import org.kdvcs.imprint.block.component.KnowledgeCrystalBlock;
 import org.kdvcs.imprint.block.machine.FormedStructurePlaceholderBlock;
 import org.kdvcs.imprint.block.machine.ImprintCondenserBlock;
 import org.kdvcs.imprint.block.machine.KnowledgeExtractorBlock;
@@ -46,6 +47,9 @@ public class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .strength(2f)
                     ));
+
+    public static final RegistryObject<Block> KNOWLEDGE_CRYSTAL =
+            registerBlock("knowledge_crystal", KnowledgeCrystalBlock::new);
 
     public static final RegistryObject<Block> IMPRINT_CONDENSER =
             registerBlock("imprint_condenser", ImprintCondenserBlock::new);

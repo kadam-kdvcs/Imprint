@@ -1,4 +1,4 @@
-package org.kdvcs.imprint.blockentity;
+package org.kdvcs.imprint.blockentity.multiblock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.network.NetworkHooks;
@@ -33,6 +32,9 @@ import org.joml.Vector3f;
 import org.kdvcs.imprint.blockentity.base.AbstractMultiblockMachineBlockEntity;
 import org.kdvcs.imprint.blockentity.base.MultiblockCheckResult;
 import org.kdvcs.imprint.blockentity.base.MultiblockStructure;
+import org.kdvcs.imprint.blockentity.component.system.KnowledgeCrystalRepairRules;
+import org.kdvcs.imprint.blockentity.multiblock.system.KnowledgeExtractorCrystalEnergySystem;
+import org.kdvcs.imprint.blockentity.multiblock.system.KnowledgeExtractorVentSystem;
 import org.kdvcs.imprint.container.menu.KnowledgeExtractorMenu;
 import org.kdvcs.imprint.init.ModBlockEntities;
 import org.kdvcs.imprint.init.ModBlocks;
@@ -70,8 +72,8 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
     private static final int INPUT = 0;
     private static final int OUTPUT = 1;
 
-    private static final int MAX_VENT_COUNT = 2;
-    private static final int MAX_ACCELERATOR_COUNT = 3;
+    public static final int MAX_VENT_COUNT = 2;
+    public static final int MAX_ACCELERATOR_COUNT = 3;
 
     private static final int EXPERIENCE_TANK_CAPACITY = 32000;
 
@@ -85,6 +87,12 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
     private final Set<BlockPos> ventOffsets = new HashSet<>();
     private final Map<BlockPos, BlockState> moduleStates = new HashMap<>();
+
+    private final KnowledgeExtractorCrystalEnergySystem crystalEnergySystem =
+            new KnowledgeExtractorCrystalEnergySystem(this);
+
+    private final KnowledgeExtractorVentSystem ventSystem =
+            new KnowledgeExtractorVentSystem(this);
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(2) {
         @Override
@@ -139,6 +147,15 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         return STRUCTURE;
     }
 
+    private int getRepairAmountFromBlockBelow() {
+        if (level == null) {
+            return 0;
+        }
+
+        BlockState belowState = level.getBlockState(worldPosition.below());
+        return KnowledgeCrystalRepairRules.getRepairAmount(belowState);
+    }
+
     @Override
     protected int getMaxAcceleratorCount() {
         return MAX_ACCELERATOR_COUNT;
@@ -173,13 +190,15 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
         KnowledgeExtractorRecipe recipe = recipeOptional.get();
         ItemStack input = itemHandler.getStackInSlot(INPUT);
-
         ItemStack result = recipe.getDynamicResult(input);
 
-        this.maxProgress = recipe.getMaxProgress();
+        this.maxProgress = recipe.getDynamicMaxProgress(input);
+
+        if (progress > maxProgress) {
+            progress = maxProgress;
+        }
 
         if (!canInsertOutput(result)) {
-            resetProgress();
             setWorking(false);
             return;
         }
@@ -187,141 +206,29 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         int previewExperience = recipe.getExperienceAmount(input);
 
         if (experienceAmount + previewExperience > EXPERIENCE_TANK_CAPACITY) {
-            resetProgress();
             setWorking(false);
+            return;
+        }
+
+        int progressStep = getAcceleratedProgressStep();
+
+        if (!crystalEnergySystem.tickDrain(recipe, input, progressStep)) {
+            setWorking(false);
+            setChanged();
             return;
         }
 
         setWorking(true);
 
-        progress += getAcceleratedProgressStep();
+        progress += progressStep;
 
         if (progress >= maxProgress) {
             int producedExperience = finishCraft(recipe);
             resetProgress();
-            handleExperienceOverflow(producedExperience);
+            ventSystem.handleExperienceOverflow(producedExperience);
         }
 
         setChanged();
-    }
-
-    private void handleExperienceOverflow(int producedExperience) {
-        if (!(level instanceof ServerLevel serverLevel)) return;
-        if (ventOffsets.isEmpty()) return;
-        if (producedExperience <= 0) return;
-
-        for (BlockPos logicalOffset : ventOffsets) {
-            BlockPos rotatedOffset = rotateOffset(logicalOffset);
-            BlockPos ventPos = worldPosition.offset(rotatedOffset);
-
-            float chance = calculateVentEjectionChance(producedExperience);
-
-            if (level.random.nextFloat() > chance) {
-                continue;
-            }
-
-            int xpAmount = calculateVentExperienceAmount(producedExperience);
-
-            ejectExperienceFromVent(serverLevel, ventPos, rotatedOffset, xpAmount);
-        }
-    }
-
-    private float calculateVentEjectionChance(int producedExperience) {
-
-        int tier = Math.max(1, producedExperience / 250);
-
-        return Math.min(0.90f, 0.45f + tier * 0.10f);
-    }
-
-    private int calculateVentExperienceAmount(int producedExperience) {
-        int tier = Math.max(1, producedExperience / 250);
-
-        int min = tier * 4;
-        int max = tier * 8;
-
-        return min + level.random.nextInt(max - min + 1);
-    }
-
-    private void ejectExperienceFromVent(
-            ServerLevel serverLevel,
-            BlockPos ventPos,
-            BlockPos rotatedOffset,
-            int xpAmount
-    ) {
-        Vec3 direction = getVentEjectionDirection(rotatedOffset);
-
-        double spawnX = ventPos.getX() + 0.5 + direction.x * 0.62;
-        double spawnY = ventPos.getY() + 0.65;
-        double spawnZ = ventPos.getZ() + 0.5 + direction.z * 0.62;
-
-        spawnVentParticles(serverLevel, spawnX, spawnY, spawnZ, direction);
-
-        net.minecraft.world.entity.ExperienceOrb orb =
-                new net.minecraft.world.entity.ExperienceOrb(
-                        serverLevel,
-                        spawnX,
-                        spawnY,
-                        spawnZ,
-                        xpAmount
-                );
-
-        orb.setDeltaMovement(
-                direction.x * 0.16,
-                0.16,
-                direction.z * 0.16
-        );
-
-        serverLevel.addFreshEntity(orb);
-    }
-
-    private Vec3 getVentEjectionDirection(BlockPos rotatedOffset) {
-        double x = Integer.compare(rotatedOffset.getX(), 0);
-        double z = Integer.compare(rotatedOffset.getZ(), 0);
-
-        Vec3 direction = new Vec3(x, 0.0, z);
-
-        if (direction.lengthSqr() < 0.0001) {
-            return new Vec3(0.0, 0.0, 1.0);
-        }
-
-        return direction.normalize();
-    }
-
-    private void spawnVentParticles(
-            ServerLevel serverLevel,
-            double x,
-            double y,
-            double z,
-            Vec3 direction
-    ) {
-        DustParticleOptions dust = new DustParticleOptions(
-                new Vector3f(0.45f, 0.25f, 1.0f),
-                1.0f
-        );
-
-        serverLevel.sendParticles(
-                dust,
-                x,
-                y,
-                z,
-                18,
-                0.12,
-                0.08,
-                0.12,
-                0.025
-        );
-
-        serverLevel.sendParticles(
-                net.minecraft.core.particles.ParticleTypes.ENCHANT,
-                x + direction.x * 0.25,
-                y + 0.05,
-                z + direction.z * 0.25,
-                12,
-                0.18,
-                0.10,
-                0.18,
-                0.04
-        );
     }
 
     private Optional<KnowledgeExtractorRecipe> getCurrentRecipe() {
@@ -376,6 +283,7 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
     private void resetProgress() {
         progress = 0;
+        crystalEnergySystem.resetTimer();
     }
 
     private void scanModules() {
@@ -675,6 +583,22 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         return true;
     }
 
+    public int getInstalledVentCount() {
+        return ventCount;
+    }
+
+    public int getInstalledAcceleratorCount() {
+        return acceleratorCount;
+    }
+
+    public Set<BlockPos> getLogicalVentOffsets() {
+        return ventOffsets;
+    }
+
+    public BlockPos rotateLogicalOffset(BlockPos offset) {
+        return rotateOffset(offset);
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
@@ -683,6 +607,8 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         tag.putInt("Progress", progress);
         tag.putInt("MaxProgress", maxProgress);
         tag.putInt("ExperienceAmount", experienceAmount);
+
+        crystalEnergySystem.save(tag);
 
         tag.putInt("VentCount", ventCount);
 
@@ -723,6 +649,8 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         progress = tag.getInt("Progress");
         maxProgress = tag.getInt("MaxProgress");
         experienceAmount = tag.getInt("ExperienceAmount");
+
+        crystalEnergySystem.load(tag);
 
         ventCount = tag.getInt("VentCount");
 
@@ -774,12 +702,6 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
         loadingStructure = true;
 
-        /*
-         * 正常读档情况：
-         * 控制器 formed=true，结构范围完整保留 placeholder。
-         * 这时不要重新 scanModules，因为世界里已经是 placeholder 了，
-         * 模块信息只能来自 NBT 里的 moduleStates / ventOffsets。
-         */
         if (formed && hasCompleteStructurePlaceholders()) {
             syncBlockState();
             setChanged();
@@ -789,11 +711,6 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
             return;
         }
 
-        /*
-         * 异常读档情况：
-         * formed=true 但 placeholder 不完整，或者只残留了一部分 placeholder。
-         * 这说明结构已经处于不可信状态，直接恢复原方块，避免幽灵结构。
-         */
         if (formed || hasAnyStructurePlaceholder()) {
             restoreStructureBlocks();
 

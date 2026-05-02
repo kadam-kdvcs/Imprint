@@ -31,5 +31,82 @@
   "block.imprint.experience_vent": "Experience Vent",
   "block.imprint.accelerator": "Accelerator",
   "suffix.imprint.standard": " (Standard)",
-  "suffix.imprint.multiplier": " (%sx)"
+  "suffix.imprint.multiplier": " (%sx)",
+
+  "jei.imprint.category.multiblock_structure": "Multiblock Structures",
+
+  "jei.imprint.knowledge_extractor.title": "Knowledge Extractor",
+
+  "jei.imprint.mode.formed": "Preview",
+  "jei.imprint.mode.guide": "Guide",
+
+  "jei.imprint.layer": "Layer %s",
+
+  "jei.imprint.preview.formed_model": "Formed Model Preview",
+
+  "jei.imprint.knowledge_extractor.formed.desc.1": "Shows the completed multiblock model.",
+  "jei.imprint.knowledge_extractor.formed.desc.2": "Use Guide mode to inspect each layer.",
+
+  "jei.imprint.knowledge_extractor.guide.desc.1": "Yellow marked slots are replaceable.",
+  "jei.imprint.knowledge_extractor.guide.desc.2": "The center of Layer 0 is the controller.",
+
+  "jei.imprint.knowledge_extractor.replaceable": "This slot can be replaced by modules.",
+  "jei.imprint.controller": "Controller",
+
+  "jei.imprint.tooltip.formed_mode": "Show the formed multiblock model.",
+  "jei.imprint.tooltip.guide_mode": "Show layer-by-layer building guide.",
+  "jei.imprint.tooltip.previous_layer": "Previous layer",
+  "jei.imprint.tooltip.next_layer": "Next layer",
+  "jei.imprint.tooltip.alternatives": "Can be replaced with:",
+
+  "jei.imprint.knowledge_extractor_info.category": "Knowledge Extraction",
+  "jei.imprint.knowledge_extractor_info.title": "Knowledge Extractor",
+
+  "jei.imprint.knowledge_extractor_info.page.overview": "Overview",
+  "jei.imprint.knowledge_extractor_info.page.output_rule": "Output Rules",
+  "jei.imprint.knowledge_extractor_info.page.bottling": "Bottling",
+  "jei.imprint.knowledge_extractor_info.page.modules": "Modules",
+
+  "jei.imprint.knowledge_extractor_info.short.dynamic_output": "Output scales dynamically with enchantment score",
+
+  "jei.imprint.knowledge_extractor_info.label.level": "Higher Level",
+  "jei.imprint.knowledge_extractor_info.label.rarity": "Higher Rarity",
+  "jei.imprint.knowledge_extractor_info.label.accelerator": "Acceleration Module",
+  "jei.imprint.knowledge_extractor_info.label.vent": "Knowledge Vent",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.enchanted_book.1": "Any enchanted book can be used as input",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.machine.1": "Extracts knowledge from enchanted books and produces Ember Residue",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.ember_residue.1": "Primary output",
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge.1": "Secondary output; stored in the knowledge tank",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.score.1": "Enchantment level and rarity together determine the enchantment score",
+  "jei.imprint.knowledge_extractor_info.tooltip.score.2": "Higher enchantment scores yield greater output",
+  "jei.imprint.knowledge_extractor_info.tooltip.score.3": "Use higher quality enchanted books to increase production",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.output_residue.1": "Amount scales with enchantment score, but always at least 1",
+  "jei.imprint.knowledge_extractor_info.tooltip.output_knowledge.1": "Amount scales with enchantment score, but always at least 250 mB",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.glass_bottle.1": "Right-click the knowledge tank with a glass bottle to fill",
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge_250.1": "Requires 250 mB",
+  "jei.imprint.knowledge_extractor_info.tooltip.experience_bottle.1": "Produces a Bottle o' Enchanting",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.bucket.1": "Right-click the knowledge tank with a bucket to fill",
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge_1000.1": "Requires 1000 mB",
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge_bucket.1": "Produces a Knowledge Bucket",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.accelerator.1": "Each Acceleration Module adds +1 progress per tick",
+  "jei.imprint.knowledge_extractor_info.tooltip.accelerator.2": "Up to 3 modules can be installed (3x)",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.vent.1": "May eject additional experience orbs upon completion",
+  "jei.imprint.knowledge_extractor_info.tooltip.vent.2": "Up to 2 Knowledge Vents can be installed",
+
+  "jei.imprint.tooltip.previous_page": "Previous Page",
+  "jei.imprint.tooltip.next_page": "Next Page",
+
+  "jei.imprint.knowledge_extractor_info.tooltip.knowledge_fluid": "Knowledge",
+
+  "block.imprint.knowledge_crystal": "Knowledge Crystal",
+  "message.imprint.knowledge_crystal.charge": "Knowledge Charge: %s / %s"
 }

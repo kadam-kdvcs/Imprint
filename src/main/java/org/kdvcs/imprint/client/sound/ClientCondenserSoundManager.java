@@ -1,7 +1,7 @@
 package org.kdvcs.imprint.client.sound;
 
 import net.minecraft.client.Minecraft;
-import org.kdvcs.imprint.blockentity.ImprintCondenserBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.ImprintCondenserBlockEntity;
 
 import java.util.HashMap;
 import java.util.Iterator;

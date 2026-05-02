@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.kdvcs.imprint.block.machine.ImprintCondenserBlock;
-import org.kdvcs.imprint.blockentity.ImprintCondenserBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.ImprintCondenserBlockEntity;
 import org.kdvcs.imprint.client.sound.ClientCondenserSoundManager;
 import org.kdvcs.imprint.init.ModBlocks;
 

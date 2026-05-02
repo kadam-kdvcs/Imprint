@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import org.kdvcs.imprint.block.machine.base.AbstractMultiblockMachineBlock;
-import org.kdvcs.imprint.blockentity.KnowledgeExtractorBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.KnowledgeExtractorBlockEntity;
 import org.kdvcs.imprint.init.ModBlockEntities;
 
 public class KnowledgeExtractorBlock extends AbstractMultiblockMachineBlock {

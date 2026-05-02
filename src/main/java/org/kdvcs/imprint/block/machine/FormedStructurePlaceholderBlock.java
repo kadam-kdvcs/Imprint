@@ -16,7 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import org.kdvcs.imprint.blockentity.FormedStructurePlaceholderBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.FormedStructurePlaceholderBlockEntity;
 
 public class FormedStructurePlaceholderBlock extends Block implements EntityBlock {
 

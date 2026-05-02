@@ -25,7 +25,11 @@ public class BlockTagGenerator extends BlockTagsProvider {
                         ModBlocks.IMPRINT_CONDENSER.get(),
                         ModBlocks.KNOWLEDGE_EXTRACTOR.get(),
                         ModBlocks.EXPERIENCE_VENT.get(),
-                        ModBlocks.ACCELERATOR.get());
+                        ModBlocks.ACCELERATOR.get(),
+                        ModBlocks.KNOWLEDGE_CRYSTAL.get());
+
+        this.tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(ModBlocks.KNOWLEDGE_CRYSTAL.get());
 
         this.tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .add(ModBlocks.IMPRINT_ASSEMBLY.get(),

@@ -6,9 +6,10 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
-import org.kdvcs.imprint.blockentity.FormedStructurePlaceholderBlockEntity;
-import org.kdvcs.imprint.blockentity.ImprintCondenserBlockEntity;
-import org.kdvcs.imprint.blockentity.KnowledgeExtractorBlockEntity;
+import org.kdvcs.imprint.blockentity.component.KnowledgeCrystalBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.FormedStructurePlaceholderBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.ImprintCondenserBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.KnowledgeExtractorBlockEntity;
 
 public class ModBlockEntities {
 
@@ -41,6 +42,14 @@ public class ModBlockEntities {
                             FormedStructurePlaceholderBlockEntity::new,
                             ModBlocks.FORMED_STRUCTURE_PLACEHOLDER.get()
                     ).build(null));
+
+    public static final RegistryObject<BlockEntityType<KnowledgeCrystalBlockEntity>> KNOWLEDGE_CRYSTAL_BE =
+            BLOCK_ENTITIES.register("knowledge_crystal_be",
+                    () -> BlockEntityType.Builder.of(
+                            KnowledgeCrystalBlockEntity::new,
+                            ModBlocks.KNOWLEDGE_CRYSTAL.get()
+                    ).build(null)
+            );
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

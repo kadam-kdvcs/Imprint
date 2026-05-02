@@ -41,6 +41,7 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.RESONITE_NUGGET.get());
                                 output.accept(ModItems.RESONITE_CRYSTAL_ALLOY_INGOT.get());
                                 output.accept(ModItems.EMBER_POWDER.get());
+                                output.accept(ModBlocks.KNOWLEDGE_CRYSTAL.get());
                                 output.accept(ModBlocks.IMPRINT_ASSEMBLY.get());
                                 output.accept(ModBlocks.IMPRINT_CONDENSER.get());
                                 output.accept(ModBlocks.KNOWLEDGE_EXTRACTOR.get());
