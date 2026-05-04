@@ -3,9 +3,13 @@ package org.kdvcs.imprint;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.kdvcs.imprint.config.ImprintCommonConfig;
+import org.kdvcs.imprint.event.RitualProtectionEvents;
 import org.kdvcs.imprint.fluid.ModFluidTypes;
 import org.kdvcs.imprint.fluid.ModFluids;
 import org.kdvcs.imprint.init.*;
@@ -36,8 +40,13 @@ public class Imprint {
         ModMessages.register();
 
         ModLootModifiers.register(modEventBus);
-
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                ImprintCommonConfig.COMMON_SPEC
+        );
         modEventBus.addListener(this::commonSetup);
+
+        MinecraftForge.EVENT_BUS.register(RitualProtectionEvents.class);
         MinecraftForge.EVENT_BUS.register(this);
     }
 

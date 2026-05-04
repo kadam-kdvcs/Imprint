@@ -37,7 +37,9 @@ public class KnowledgeExtractorCrystalEnergySystem {
             return false;
         }
 
-        if (!hasAnyAvailableCrystal()) {
+        List<KnowledgeCrystalBlockEntity> crystals = findAvailableKnowledgeCrystals();
+
+        if (crystals.isEmpty()) {
             drainTimer = 0;
             return false;
         }
@@ -52,12 +54,32 @@ public class KnowledgeExtractorCrystalEnergySystem {
             return true;
         }
 
-        if (!consumeCrystalChargeEvenly(costToPay)) {
+        if (!canConsumeCrystalCharge(costToPay, crystals)) {
             drainTimer = 0;
             return false;
         }
 
+        consumeCrystalChargeEvenly(costToPay, crystals);
+
         drainTimer = drainTimer % CRYSTAL_DRAIN_INTERVAL;
+        return true;
+    }
+
+    private boolean canConsumeCrystalCharge(int amountPerCrystal, List<KnowledgeCrystalBlockEntity> crystals) {
+        if (crystals.isEmpty()) {
+            return false;
+        }
+
+        for (KnowledgeCrystalBlockEntity crystal : crystals) {
+            if (!crystal.hasCharge()) {
+                return false;
+            }
+
+            if (crystal.getCharge() < amountPerCrystal) {
+                return false;
+            }
+        }
+
         return true;
     }
 
@@ -124,10 +146,6 @@ public class KnowledgeExtractorCrystalEnergySystem {
         };
     }
 
-    private boolean hasAnyAvailableCrystal() {
-        return !findAvailableKnowledgeCrystals().isEmpty();
-    }
-
     private List<KnowledgeCrystalBlockEntity> findAvailableKnowledgeCrystals() {
         List<KnowledgeCrystalBlockEntity> crystals = new ArrayList<>();
 
@@ -167,42 +185,14 @@ public class KnowledgeExtractorCrystalEnergySystem {
         return crystals;
     }
 
-    private int getTotalAvailableCrystalCharge(List<KnowledgeCrystalBlockEntity> crystals) {
-        int total = 0;
-
+    private void consumeCrystalChargeEvenly(int amountPerCrystal, List<KnowledgeCrystalBlockEntity> crystals) {
         for (KnowledgeCrystalBlockEntity crystal : crystals) {
-            total += crystal.getCharge();
-        }
+            int consumed = crystal.consumeCharge(amountPerCrystal);
 
-        return total;
-    }
-
-    private boolean consumeCrystalChargeEvenly(int amountPerCrystal) {
-        List<KnowledgeCrystalBlockEntity> crystals = findAvailableKnowledgeCrystals();
-
-        if (crystals.isEmpty()) {
-            return false;
-        }
-
-        int totalRequired = amountPerCrystal * crystals.size();
-
-        if (getTotalAvailableCrystalCharge(crystals) < totalRequired) {
-            return false;
-        }
-
-        for (KnowledgeCrystalBlockEntity crystal : crystals) {
-            if (!crystal.hasCharge()) {
-                return false;
-            }
-
-            crystal.consumeCharge(amountPerCrystal);
-
-            if (machine.getLevel() != null && machine.getLevel().random.nextFloat() < 0.65F) {
+            if (consumed > 0 && machine.getLevel() != null && machine.getLevel().random.nextFloat() < 0.65F) {
                 spawnCrystalLinkParticles(crystal);
             }
         }
-
-        return true;
     }
 
     private void spawnCrystalLinkParticles(KnowledgeCrystalBlockEntity crystal) {

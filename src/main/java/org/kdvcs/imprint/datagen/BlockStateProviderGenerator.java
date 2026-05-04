@@ -23,6 +23,8 @@ public class BlockStateProviderGenerator extends BlockStateProvider {
         blockWithItem(ModBlocks.MACHINE_CASING);
         blockWithItem(ModBlocks.ACCELERATOR);
         blockWithItem(ModBlocks.EXPERIENCE_VENT);
+        blockWithItem(ModBlocks.SCHOLARLY_INSIGHT_COURT);
+        blockWithItem(ModBlocks.DEPLETED_KNOWLEDGE_STONE);
     }
 
     private void saplingBlock(RegistryObject<Block> blockRegistryObject) {

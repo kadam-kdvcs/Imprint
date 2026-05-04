@@ -1,0 +1,10 @@
+{
+  "type": "imprint:altar_base",
+  "input": {
+    "item": "minecraft:diamond"
+  },
+  "output": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "danger_level": 5
+}

@@ -5,6 +5,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.network.packet.KnowledgeExtractorExperienceBarClickC2SPacket;
+import org.kdvcs.imprint.network.packet.SetKnowledgeCrystalRecoveryThresholdC2SPacket;
 
 public class ModMessages {
 
@@ -26,6 +27,14 @@ public class ModMessages {
                 KnowledgeExtractorExperienceBarClickC2SPacket::toBytes,
                 KnowledgeExtractorExperienceBarClickC2SPacket::new,
                 KnowledgeExtractorExperienceBarClickC2SPacket::handle
+        );
+
+        CHANNEL.registerMessage(
+                packetId++,
+                SetKnowledgeCrystalRecoveryThresholdC2SPacket.class,
+                SetKnowledgeCrystalRecoveryThresholdC2SPacket::toBytes,
+                SetKnowledgeCrystalRecoveryThresholdC2SPacket::new,
+                SetKnowledgeCrystalRecoveryThresholdC2SPacket::handle
         );
     }
 

@@ -11,6 +11,7 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.init.ModBlocks;
@@ -54,6 +55,17 @@ public class RecipeProviderGenerator extends RecipeProvider implements IConditio
                 .define('E', Items.REDSTONE)
                 .define('F', Items.LAPIS_LAZULI)
                 .unlockedBy(getHasName(ModBlocks.IMPRINT_CONDENSER.get()), has(ModBlocks.IMPRINT_CONDENSER.get()))
+                .save(p_251297_);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.KNOWLEDGE_CRYSTAL.get())
+                .pattern("ADA")
+                .pattern("CDC")
+                .pattern("EEE")
+                .define('A', ModItems.RESONITE_INGOT.get())
+                .define('C', Items.BOOK)
+                .define('D', Items.AMETHYST_SHARD)
+                .define('E', Blocks.CALCITE)
+                .unlockedBy(getHasName(ModBlocks.KNOWLEDGE_CRYSTAL.get()), has(ModBlocks.KNOWLEDGE_CRYSTAL.get()))
                 .save(p_251297_);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.RESONITE_CRYSTAL_ALLOY_INGOT.get(), 4)

@@ -45,9 +45,14 @@ public class ModCreativeModeTabs {
                                 output.accept(ModBlocks.IMPRINT_ASSEMBLY.get());
                                 output.accept(ModBlocks.IMPRINT_CONDENSER.get());
                                 output.accept(ModBlocks.KNOWLEDGE_EXTRACTOR.get());
+                                output.accept(ModBlocks.SCHOLARLY_INSIGHT_COURT.get());
+                                output.accept(ModBlocks.ALTAR_BASE.get());
+                                output.accept(ModBlocks.AWAKENING_BOOKSHELF.get());
                                 output.accept(ModBlocks.EXPERIENCE_VENT.get());
+                                output.accept(ModBlocks.DEPLETED_KNOWLEDGE_STONE.get());
                                 output.accept(ModBlocks.ACCELERATOR.get());
                                 output.accept(ModFluids.EXPERIENCE_BUCKET.get());
+                                output.accept(ModItems.INSIGHT_WAND.get());
 
                             })
                             .build());

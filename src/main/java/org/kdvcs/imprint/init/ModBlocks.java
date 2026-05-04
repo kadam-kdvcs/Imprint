@@ -10,7 +10,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
+import org.kdvcs.imprint.block.component.AltarBaseBlock;
 import org.kdvcs.imprint.block.component.KnowledgeCrystalBlock;
+import org.kdvcs.imprint.block.component.ScholarlyInsightCourtBlock;
 import org.kdvcs.imprint.block.machine.FormedStructurePlaceholderBlock;
 import org.kdvcs.imprint.block.machine.ImprintCondenserBlock;
 import org.kdvcs.imprint.block.machine.KnowledgeExtractorBlock;
@@ -48,14 +50,34 @@ public class ModBlocks {
                             .strength(2f)
                     ));
 
+    public static final RegistryObject<Block> AWAKENING_BOOKSHELF =
+            registerBlock("awakening_bookshelf",
+                    () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)
+                            .requiresCorrectToolForDrops()
+                            .strength(3f)
+                    ));
+
+    public static final RegistryObject<Block> DEPLETED_KNOWLEDGE_STONE =
+            registerBlock("depleted_knowledge_stone",
+                    () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)
+                            .requiresCorrectToolForDrops()
+                            .strength(2f)
+                    ));
+
     public static final RegistryObject<Block> KNOWLEDGE_CRYSTAL =
-            registerBlock("knowledge_crystal", KnowledgeCrystalBlock::new);
+            registerBlockWithoutItem("knowledge_crystal", KnowledgeCrystalBlock::new);
 
     public static final RegistryObject<Block> IMPRINT_CONDENSER =
             registerBlock("imprint_condenser", ImprintCondenserBlock::new);
 
     public static final RegistryObject<Block> KNOWLEDGE_EXTRACTOR =
             registerBlock("knowledge_extractor", KnowledgeExtractorBlock::new);
+
+    public static final RegistryObject<Block> ALTAR_BASE =
+            registerBlock("altar_base", AltarBaseBlock::new);
+
+    public static final RegistryObject<Block> SCHOLARLY_INSIGHT_COURT =
+            registerBlock("scholarly_insight_court", ScholarlyInsightCourtBlock::new);
 
     //  this is only for the multiblock structure
     public static final RegistryObject<Block> KNOWLEDGE_EXTRACTOR_FORMED = BLOCKS.register(
@@ -86,6 +108,10 @@ public class ModBlocks {
                 name,
                 () -> new BlockItem(block.get(), new Item.Properties())
         );
+    }
+
+    private static <T extends Block> RegistryObject<T> registerBlockWithoutItem(String name, Supplier<T> block) {
+        return BLOCKS.register(name, block);
     }
 
     public static void register(IEventBus eventBus) {

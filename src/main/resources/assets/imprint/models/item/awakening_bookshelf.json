@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "imprint:block/awakening_bookshelf",
+    "south": "imprint:block/awakening_bookshelf",
+    "east":  "imprint:block/awakening_bookshelf",
+    "west":  "imprint:block/awakening_bookshelf",
+    "up":    "block/deepslate_bricks",
+    "down":  "block/deepslate_bricks",
+    "particle": "imprint:block/awakening_bookshelf"
+  }
+}

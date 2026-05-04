@@ -10,6 +10,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
@@ -57,16 +59,16 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
             Map.entry(new BlockPos(0, -1, 1), Blocks.LAPIS_BLOCK),
             Map.entry(new BlockPos(1, -1, 1), Blocks.OBSIDIAN),
 
-            Map.entry(new BlockPos(-1, 0, -1), Blocks.BOOKSHELF),
+            Map.entry(new BlockPos(-1, 0, -1), ModBlocks.AWAKENING_BOOKSHELF.get()),
             Map.entry(new BlockPos(0, 0, -1), Blocks.AMETHYST_BLOCK),
-            Map.entry(new BlockPos(1, 0, -1), Blocks.BOOKSHELF),
+            Map.entry(new BlockPos(1, 0, -1), ModBlocks.AWAKENING_BOOKSHELF.get()),
 
             Map.entry(new BlockPos(-1, 0, 0), Blocks.AMETHYST_BLOCK),
             Map.entry(new BlockPos(1, 0, 0), Blocks.AMETHYST_BLOCK),
 
-            Map.entry(new BlockPos(-1, 0, 1), Blocks.BOOKSHELF),
+            Map.entry(new BlockPos(-1, 0, 1), ModBlocks.AWAKENING_BOOKSHELF.get()),
             Map.entry(new BlockPos(0, 0, 1), Blocks.AMETHYST_BLOCK),
-            Map.entry(new BlockPos(1, 0, 1), Blocks.BOOKSHELF)
+            Map.entry(new BlockPos(1, 0, 1), ModBlocks.AWAKENING_BOOKSHELF.get())
     ));
 
     private static final int INPUT = 0;
@@ -93,6 +95,10 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
     private final KnowledgeExtractorVentSystem ventSystem =
             new KnowledgeExtractorVentSystem(this);
+
+    private int formationAnimationTicks = 0;
+
+    private boolean loadedFromNbt = false;
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(2) {
         @Override
@@ -168,6 +174,12 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
     @Override
     protected void serverTickWhenFormed() {
+
+        if (formationAnimationTicks > 0) {
+            spawnFormationParticles();
+            formationAnimationTicks--;
+        }
+
         if (!refreshFormedState()) {
             return;
         }
@@ -422,7 +434,8 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         replaceStructureBlocksWithPlaceholders();
 
         if (!loadingStructure) {
-            spawnFormationParticles();
+            formationAnimationTicks = 20;
+            playFormationSound();
         }
 
         setChanged();
@@ -459,6 +472,21 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         }
 
         restoreStructureBlocks();
+    }
+
+    private void playFormationSound() {
+        if (level == null || level.isClientSide()) {
+            return;
+        }
+
+        level.playSound(
+                null,
+                worldPosition,
+                SoundEvents.ENCHANTMENT_TABLE_USE,
+                SoundSource.BLOCKS,
+                1.0F,
+                1.15F
+        );
     }
 
     public void drops() {
@@ -642,6 +670,8 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
     public void load(CompoundTag tag) {
         super.load(tag);
 
+        loadedFromNbt = true;
+
         if (tag.contains("inventory")) {
             itemHandler.deserializeNBT(tag.getCompound("inventory"));
         }
@@ -700,7 +730,7 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
             return;
         }
 
-        loadingStructure = true;
+        loadingStructure = loadedFromNbt;
 
         if (formed && hasCompleteStructurePlaceholders()) {
             syncBlockState();

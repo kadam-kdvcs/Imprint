@@ -20,11 +20,14 @@ public class ClientModelEvents {
             new ResourceLocation(Imprint.MODID, "block/knowledge_extractor_formed");
     public static final ResourceLocation KNOWLEDGE_CRYSTAL_GLOW =
             new ResourceLocation(Imprint.MODID, "block/knowledge_crystal_glow");
+    public static final ResourceLocation ALTAR_BASE_CRYSTAL =
+            new ResourceLocation(Imprint.MODID, "block/altar_base_crystal");
 
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(EXPERIENCE_VENT_OVERLAY);
         event.register(KNOWLEDGE_EXTRACTOR_FORMED);
         event.register(KNOWLEDGE_CRYSTAL_GLOW);
+        event.register(ALTAR_BASE_CRYSTAL);
     }
 }

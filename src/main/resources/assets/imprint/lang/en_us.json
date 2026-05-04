@@ -28,7 +28,7 @@
   "tooltip.imprint.knowledge_extractor.liquid_experience": "Experience: %s / %s mB",
   "tooltip.imprint.knowledge_extractor.glass_bottle": "Glass Bottle: consumes 250 mB → Bottle o' Enchanting",
   "tooltip.imprint.knowledge_extractor.bucket": "Bucket: consumes 1000 mB → Experience Bucket",
-  "block.imprint.experience_vent": "Experience Vent",
+  "block.imprint.experience_vent": "Knowledge Stone",
   "block.imprint.accelerator": "Accelerator",
   "suffix.imprint.standard": " (Standard)",
   "suffix.imprint.multiplier": " (%sx)",
@@ -72,7 +72,7 @@
   "jei.imprint.knowledge_extractor_info.label.level": "Higher Level",
   "jei.imprint.knowledge_extractor_info.label.rarity": "Higher Rarity",
   "jei.imprint.knowledge_extractor_info.label.accelerator": "Acceleration Module",
-  "jei.imprint.knowledge_extractor_info.label.vent": "Knowledge Vent",
+  "jei.imprint.knowledge_extractor_info.label.vent": "Knowledge Stone",
 
   "jei.imprint.knowledge_extractor_info.tooltip.enchanted_book.1": "Any enchanted book can be used as input",
 
@@ -100,7 +100,7 @@
   "jei.imprint.knowledge_extractor_info.tooltip.accelerator.2": "Up to 3 modules can be installed (3x)",
 
   "jei.imprint.knowledge_extractor_info.tooltip.vent.1": "May eject additional experience orbs upon completion",
-  "jei.imprint.knowledge_extractor_info.tooltip.vent.2": "Up to 2 Knowledge Vents can be installed",
+  "jei.imprint.knowledge_extractor_info.tooltip.vent.2": "Up to 2 Knowledge Stones can be installed",
 
   "jei.imprint.tooltip.previous_page": "Previous Page",
   "jei.imprint.tooltip.next_page": "Next Page",
@@ -108,5 +108,41 @@
   "jei.imprint.knowledge_extractor_info.tooltip.knowledge_fluid": "Knowledge",
 
   "block.imprint.knowledge_crystal": "Knowledge Crystal",
-  "message.imprint.knowledge_crystal.charge": "Knowledge Charge: %s / %s"
+  "message.imprint.knowledge_crystal.charge": "Knowledge Crystal Charge: %s / %s, Recovery Threshold: %s",
+
+
+  "be.title.knowledge_crystal": "Knowledge Crystal",
+  "screen.imprint.knowledge_crystal.charge": "Aether: %s / %s",
+  "screen.imprint.knowledge_crystal.recovery_threshold": "Gate:",
+  "screen.imprint.knowledge_crystal.apply": "Apply",
+  "screen.imprint.knowledge_crystal.status.recovering": "Status: Recovering",
+  "screen.imprint.knowledge_crystal.status.ready": "Status: Ready",
+  "screen.imprint.knowledge_crystal.hint": "Supply resumes past gate.",
+
+  "screen.imprint.knowledge_crystal.status.supplying": "Status: Channeling",
+  "screen.imprint.knowledge_crystal.repair_rate": "Repair: %s",
+
+  "screen.imprint.knowledge_crystal.status.depleted": "Status: Drained",
+
+  "tooltip.imprint.knowledge_crystal.aether": "Aether: %s / %s",
+  "tooltip.imprint.knowledge_crystal.gate": "Gate: %s",
+  "tooltip.imprint.knowledge_crystal.tooltip": "A crystal of profound knowledge, perceiving the secrets within.",
+
+  "tooltip.imprint.knowledge_crystal.repair_material": "Knowledge Crystal repair material",
+  "tooltip.imprint.knowledge_crystal.repair_value": "Repair Value: %s",
+
+  "block.imprint.scholarly_insight_court": "Scholarly Insight Court",
+  "block.imprint.altar_base": "Insight Pedestal",
+
+  "block.imprint.awakening_bookshelf": "Awakening Bookshelf",
+
+  "item.imprint.insight_wand": "Insight Wand",
+  "tooltip.imprint.insight_wand": "Used to awaken rituals within the Scholarly Insight Court.",
+
+  "block.imprint.depleted_knowledge_stone": "Depleted Knowledge Stone",
+
+  "message.imprint.altar_base.structure_missing": "The Scholarly Insight Court is incomplete.",
+  "message.imprint.altar_base.processing": "The ritual is already in progress.",
+  "imprint.scholarly_insight_court.warning": "§5Something is being forcibly extracted… but it doesn’t seem to be knowledge.",
+  "message.imprint.altar_base.caster_left": "§cThe ritual has not lost sight of you."
 }

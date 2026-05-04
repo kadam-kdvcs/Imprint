@@ -64,17 +64,17 @@ public final class KnowledgeExtractorStructureInfo {
                 2,
                 Component.translatable("jei.imprint.layer", 2),
                 List.of(
-                        normalCell(-1, -1, new ItemStack(Blocks.BOOKSHELF)),
+                        normalCell(-1, -1, new ItemStack(ModBlocks.AWAKENING_BOOKSHELF.get())),
                         normalCell(0, -1, new ItemStack(Blocks.AMETHYST_BLOCK)),
-                        normalCell(1, -1, new ItemStack(Blocks.BOOKSHELF)),
+                        normalCell(1, -1, new ItemStack(ModBlocks.AWAKENING_BOOKSHELF.get())),
 
                         normalCell(-1, 0, new ItemStack(Blocks.AMETHYST_BLOCK)),
                         controllerCell(),
                         normalCell(1, 0, new ItemStack(Blocks.AMETHYST_BLOCK)),
 
-                        normalCell(-1, 1, new ItemStack(Blocks.BOOKSHELF)),
+                        normalCell(-1, 1, new ItemStack(ModBlocks.AWAKENING_BOOKSHELF.get())),
                         normalCell(0, 1, new ItemStack(Blocks.AMETHYST_BLOCK)),
-                        normalCell(1, 1, new ItemStack(Blocks.BOOKSHELF))
+                        normalCell(1, 1, new ItemStack(ModBlocks.AWAKENING_BOOKSHELF.get()))
                 )
         );
     }

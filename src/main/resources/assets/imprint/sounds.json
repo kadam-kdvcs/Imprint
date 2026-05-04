@@ -10,5 +10,11 @@
     "sounds": [
       "imprint:knowledge_extractor"
     ]
+  },
+  "scholarly_insight_court": {
+    "subtitles": "sounds.imprint.scholarly_insight_court",
+    "sounds": [
+      "imprint:scholarly_insight_court"
+    ]
   }
 }

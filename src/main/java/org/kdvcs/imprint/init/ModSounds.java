@@ -14,6 +14,7 @@ public class ModSounds {
 
     public static final RegistryObject<SoundEvent> IMPRINT_CONDENSER = registerSoundEvents("imprint_condenser");
     public static final RegistryObject<SoundEvent> KNOWLEDGE_EXTRACTOR = registerSoundEvents("knowledge_extractor");
+    public static final RegistryObject<SoundEvent> SCHOLARLY_INSIGHT_COURT = registerSoundEvents("scholarly_insight_court");
 
     private static RegistryObject<SoundEvent> registerSoundEvents(String name) {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Imprint.MODID, name)));

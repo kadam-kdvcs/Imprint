@@ -30,6 +30,10 @@ public class BlockLootTables extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.EXPERIENCE_VENT.get());
         this.dropSelf(ModBlocks.ACCELERATOR.get());
         this.dropSelf(ModBlocks.KNOWLEDGE_CRYSTAL.get());
+        this.dropSelf(ModBlocks.SCHOLARLY_INSIGHT_COURT.get());
+        this.dropSelf(ModBlocks.ALTAR_BASE.get());
+        this.dropSelf(ModBlocks.AWAKENING_BOOKSHELF.get());
+        this.dropSelf(ModBlocks.DEPLETED_KNOWLEDGE_STONE.get());
 
     }
 

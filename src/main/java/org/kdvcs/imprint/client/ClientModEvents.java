@@ -8,10 +8,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.kdvcs.imprint.Imprint;
+import org.kdvcs.imprint.client.renderer.AltarBaseRenderer;
 import org.kdvcs.imprint.client.renderer.ImprintCondenserRenderer;
 import org.kdvcs.imprint.client.renderer.KnowledgeCrystalRenderer;
 import org.kdvcs.imprint.client.renderer.KnowledgeExtractorRenderer;
 import org.kdvcs.imprint.container.screen.ImprintCondenserScreen;
+import org.kdvcs.imprint.container.screen.KnowledgeCrystalScreen;
 import org.kdvcs.imprint.container.screen.KnowledgeExtractorScreen;
 import org.kdvcs.imprint.init.ModBlockEntities;
 import org.kdvcs.imprint.init.ModMenuTypes;
@@ -33,6 +35,10 @@ public class ClientModEvents {
                 ModMenuTypes.KNOWLEDGE_EXTRACTOR_MENU.get(),
                 KnowledgeExtractorScreen::new
         );
+        MenuScreens.register(
+                ModMenuTypes.KNOWLEDGE_CRYSTAL_MENU.get(),
+                KnowledgeCrystalScreen::new
+        );
     }
 
     @SubscribeEvent
@@ -48,6 +54,10 @@ public class ClientModEvents {
         BlockEntityRenderers.register(
                 ModBlockEntities.KNOWLEDGE_CRYSTAL_BE.get(),
                 KnowledgeCrystalRenderer::new
+        );
+        BlockEntityRenderers.register(
+                ModBlockEntities.ALTAR_BASE_BE.get(),
+                AltarBaseRenderer::new
         );
     }
 }

@@ -109,6 +109,43 @@
   "jei.imprint.knowledge_extractor_info.tooltip.knowledge_fluid": "知识",
 
   "block.imprint.knowledge_crystal": "博学水晶",
-  "message.imprint.knowledge_crystal.charge": "知识能量：%s / %s"
+  "message.imprint.knowledge_crystal.charge": "博学水晶能量：%s / %s，恢复阈值：%s",
 
+
+  "be.title.knowledge_crystal": "博学水晶",
+  "screen.imprint.knowledge_crystal.charge": "灵能：%s / %s",
+  "screen.imprint.knowledge_crystal.recovery_threshold": "重启阈值：",
+  "screen.imprint.knowledge_crystal.apply": "应用",
+  "screen.imprint.knowledge_crystal.status.recovering": "状态：修复中",
+  "screen.imprint.knowledge_crystal.status.ready": "状态：就绪",
+  "screen.imprint.knowledge_crystal.hint": "枯竭后，需修复至阈值才能再次供能",
+
+  "screen.imprint.knowledge_crystal.status.supplying": "状态：供能中",
+  "screen.imprint.knowledge_crystal.repair_rate": "修复速率：%s",
+
+  "screen.imprint.knowledge_crystal.status.depleted": "状态：枯竭",
+
+  "tooltip.imprint.knowledge_crystal.aether": "当前灵能：%s / %s",
+  "tooltip.imprint.knowledge_crystal.gate": "重启阈值：%s",
+  "tooltip.imprint.knowledge_crystal.tooltip": "博学深邃的水晶，洞见知识的奥秘。",
+
+  "tooltip.imprint.knowledge_crystal.repair_material": "博学水晶修复材料",
+  "tooltip.imprint.knowledge_crystal.repair_value": "修复值：%s",
+
+  "block.imprint.scholarly_insight_court": "学识参悟之庭",
+  "block.imprint.altar_base": "庭心基座",
+
+  "block.imprint.awakening_bookshelf": "启知书架",
+
+  "item.imprint.insight_wand": "启悟法杖",
+  "tooltip.imprint.insight_wand": "用于启动学识参悟之庭的仪式。",
+
+  "block.imprint.depleted_knowledge_stone": "枯竭的知识方石",
+
+  "message.imprint.altar_base.structure_missing": "学识参悟之庭结构尚未成型。",
+  "message.imprint.altar_base.processing": "仪式正在进行。",
+
+  "imprint.scholarly_insight_court.warning": "§5有什么东西正在被强行抽取……但似乎并不是知识",
+
+  "message.imprint.altar_base.caster_left": "§c你的灵魂被撕开了一道裂口..."
 }

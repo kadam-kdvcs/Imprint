@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north,formed=false,working=false": { "model": "imprint:block/altar_base" },
+    "facing=south,formed=false,working=false": { "model": "imprint:block/altar_base", "y": 180 },
+    "facing=west,formed=false,working=false": { "model": "imprint:block/altar_base", "y": 270 },
+    "facing=east,formed=false,working=false": { "model": "imprint:block/altar_base", "y": 90 },
+
+    "facing=north,formed=true,working=false": { "model": "imprint:block/altar_base" },
+    "facing=south,formed=true,working=false": { "model": "imprint:block/altar_base", "y": 180 },
+    "facing=west,formed=true,working=false": { "model": "imprint:block/altar_base", "y": 270 },
+    "facing=east,formed=true,working=false": { "model": "imprint:block/altar_base", "y": 90 },
+
+    "facing=north,formed=false,working=true": { "model": "imprint:block/altar_base" },
+    "facing=south,formed=false,working=true": { "model": "imprint:block/altar_base", "y": 180 },
+    "facing=west,formed=false,working=true": { "model": "imprint:block/altar_base", "y": 270 },
+    "facing=east,formed=false,working=true": { "model": "imprint:block/altar_base", "y": 90 },
+
+    "facing=north,formed=true,working=true": { "model": "imprint:block/altar_base" },
+    "facing=south,formed=true,working=true": { "model": "imprint:block/altar_base", "y": 180 },
+    "facing=west,formed=true,working=true": { "model": "imprint:block/altar_base", "y": 270 },
+    "facing=east,formed=true,working=true": { "model": "imprint:block/altar_base", "y": 90 }
+  }
+}

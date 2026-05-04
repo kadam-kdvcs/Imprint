@@ -7,6 +7,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.blockentity.component.KnowledgeCrystalBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.AltarBaseBlockEntity;
 import org.kdvcs.imprint.blockentity.multiblock.FormedStructurePlaceholderBlockEntity;
 import org.kdvcs.imprint.blockentity.multiblock.ImprintCondenserBlockEntity;
 import org.kdvcs.imprint.blockentity.multiblock.KnowledgeExtractorBlockEntity;
@@ -50,6 +51,13 @@ public class ModBlockEntities {
                             ModBlocks.KNOWLEDGE_CRYSTAL.get()
                     ).build(null)
             );
+
+    public static final RegistryObject<BlockEntityType<AltarBaseBlockEntity>> ALTAR_BASE_BE =
+            BLOCK_ENTITIES.register("altar_base",
+                    () -> BlockEntityType.Builder.of(
+                            AltarBaseBlockEntity::new,
+                            ModBlocks.ALTAR_BASE.get()
+                    ).build(null));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

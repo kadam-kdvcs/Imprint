@@ -26,17 +26,25 @@ public class BlockTagGenerator extends BlockTagsProvider {
                         ModBlocks.KNOWLEDGE_EXTRACTOR.get(),
                         ModBlocks.EXPERIENCE_VENT.get(),
                         ModBlocks.ACCELERATOR.get(),
-                        ModBlocks.KNOWLEDGE_CRYSTAL.get());
+                        ModBlocks.KNOWLEDGE_CRYSTAL.get(),
+                        ModBlocks.SCHOLARLY_INSIGHT_COURT.get(),
+                        ModBlocks.ALTAR_BASE.get(),
+                        ModBlocks.AWAKENING_BOOKSHELF.get(),
+                        ModBlocks.DEPLETED_KNOWLEDGE_STONE.get());
 
         this.tag(BlockTags.NEEDS_STONE_TOOL)
-                .add(ModBlocks.KNOWLEDGE_CRYSTAL.get());
+                .add(ModBlocks.KNOWLEDGE_CRYSTAL.get(),
+                        ModBlocks.ALTAR_BASE.get(),
+                        ModBlocks.AWAKENING_BOOKSHELF.get());
 
         this.tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .add(ModBlocks.IMPRINT_ASSEMBLY.get(),
                         ModBlocks.IMPRINT_CONDENSER.get(),
                         ModBlocks.KNOWLEDGE_EXTRACTOR.get(),
                         ModBlocks.EXPERIENCE_VENT.get(),
-                        ModBlocks.ACCELERATOR.get());
+                        ModBlocks.DEPLETED_KNOWLEDGE_STONE.get(),
+                        ModBlocks.ACCELERATOR.get(),
+                        ModBlocks.SCHOLARLY_INSIGHT_COURT.get());
 
     }
 

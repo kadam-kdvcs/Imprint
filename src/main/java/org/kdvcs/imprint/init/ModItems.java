@@ -7,6 +7,8 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
+import org.kdvcs.imprint.item.block.KnowledgeCrystalBlockItem;
+import org.kdvcs.imprint.item.tool.InsightWand;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -41,6 +43,17 @@ public class ModItems {
     public static final RegistryObject<Item> RESONITE_NUGGET = registerItem("resonite_nugget");
     public static final RegistryObject<Item> RESONITE_CRYSTAL_ALLOY_INGOT = registerItem("resonite_crystal_alloy_ingot");
     public static final RegistryObject<Item> EMBER_POWDER = registerItem("ember_powder");
+
+    public static final RegistryObject<Item> KNOWLEDGE_CRYSTAL =
+            ITEMS.register("knowledge_crystal",
+                    () -> new KnowledgeCrystalBlockItem(
+                            ModBlocks.KNOWLEDGE_CRYSTAL.get(),
+                            new Item.Properties()
+                    )
+            );
+
+    public static final RegistryObject<Item> INSIGHT_WAND =
+            ITEMS.register("insight_wand", InsightWand::new);
 
     //end region
 

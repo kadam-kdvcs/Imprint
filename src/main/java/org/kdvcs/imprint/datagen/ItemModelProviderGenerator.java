@@ -70,6 +70,9 @@ public class ItemModelProviderGenerator extends ItemModelProvider {
         this.commonItem(ModFluids.EXPERIENCE_BUCKET);
 
 
+        this.handheldItem(ModItems.INSIGHT_WAND);
+
+
 
 
 

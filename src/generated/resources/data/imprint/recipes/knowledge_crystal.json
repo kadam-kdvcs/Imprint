@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "imprint:resonite_ingot"
+    },
+    "C": {
+      "item": "minecraft:book"
+    },
+    "D": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "E": {
+      "item": "minecraft:calcite"
+    }
+  },
+  "pattern": [
+    "ADA",
+    "CDC",
+    "EEE"
+  ],
+  "result": {
+    "item": "imprint:knowledge_crystal"
+  },
+  "show_notification": true
+}

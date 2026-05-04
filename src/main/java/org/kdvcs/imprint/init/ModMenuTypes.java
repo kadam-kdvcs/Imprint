@@ -10,6 +10,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.container.menu.ImprintCondenserMenu;
+import org.kdvcs.imprint.container.menu.KnowledgeCrystalMenu;
 import org.kdvcs.imprint.container.menu.KnowledgeExtractorMenu;
 
 public class ModMenuTypes {
@@ -26,6 +27,11 @@ public class ModMenuTypes {
             KNOWLEDGE_EXTRACTOR_MENU =
             registerMenuType("knowledge_extractor_menu",
                     KnowledgeExtractorMenu::new);
+
+    public static final RegistryObject<MenuType<KnowledgeCrystalMenu>>
+            KNOWLEDGE_CRYSTAL_MENU =
+            registerMenuType("knowledge_crystal_menu",
+                    KnowledgeCrystalMenu::new);
 
     //endregion
 
