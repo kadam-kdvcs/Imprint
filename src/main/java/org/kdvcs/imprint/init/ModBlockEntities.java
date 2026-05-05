@@ -7,7 +7,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.blockentity.component.KnowledgeCrystalBlockEntity;
-import org.kdvcs.imprint.blockentity.multiblock.AltarBaseBlockEntity;
+import org.kdvcs.imprint.blockentity.interface_node.StructureInterfaceNodeBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.altar_base.AltarBaseBlockEntity;
 import org.kdvcs.imprint.blockentity.multiblock.FormedStructurePlaceholderBlockEntity;
 import org.kdvcs.imprint.blockentity.multiblock.ImprintCondenserBlockEntity;
 import org.kdvcs.imprint.blockentity.multiblock.KnowledgeExtractorBlockEntity;
@@ -16,6 +17,16 @@ public class ModBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Imprint.MODID);
+
+    public static final RegistryObject<BlockEntityType<StructureInterfaceNodeBlockEntity>>
+            STRUCTURE_INTERFACE_NODE_BE =
+            BLOCK_ENTITIES.register("structure_interface_be", () ->
+
+                    BlockEntityType.Builder.of(
+                            StructureInterfaceNodeBlockEntity::new,
+                            ModBlocks.STRUCTURE_INTERFACE_NODE.get()
+                    ).build(null)
+            );
 
     public static final RegistryObject<BlockEntityType<ImprintCondenserBlockEntity>>
             IMPRINT_CONDENSER_BE =

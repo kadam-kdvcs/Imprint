@@ -1,4 +1,4 @@
-package org.kdvcs.imprint.blockentity.multiblock;
+package org.kdvcs.imprint.blockentity.multiblock.altar_base;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -109,8 +109,7 @@ public final class AltarBaseStructure {
                 continue;
             }
 
-            BlockPos rotatedOffset = rotateOffset(templateOffset, structureFacing);
-            BlockPos targetPos = controllerPos.offset(rotatedOffset);
+            BlockPos targetPos = controllerPos.offset(rotateOffset(templateOffset, structureFacing));
             BlockState actualState = level.getBlockState(targetPos);
 
             if (!matches(symbol, actualState)) {
@@ -214,7 +213,7 @@ public final class AltarBaseStructure {
         return true;
     }
 
-    public static BlockPos rotateOffset(BlockPos offset, Direction facing) {
+    private static BlockPos rotateOffset(BlockPos offset, Direction facing) {
         int x = offset.getX();
         int y = offset.getY();
         int z = offset.getZ();

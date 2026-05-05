@@ -1,4 +1,4 @@
-package org.kdvcs.imprint.blockentity.multiblock;
+package org.kdvcs.imprint.blockentity.multiblock.altar_base;
 
 public enum RitualState {
     EMPTY,

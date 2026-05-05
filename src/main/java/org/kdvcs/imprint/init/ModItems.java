@@ -1,5 +1,6 @@
 package org.kdvcs.imprint.init;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -9,6 +10,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.item.block.KnowledgeCrystalBlockItem;
 import org.kdvcs.imprint.item.tool.InsightWand;
+import org.kdvcs.imprint.util.inventory.TooltipItemBase;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -42,7 +44,10 @@ public class ModItems {
     public static final RegistryObject<Item> RESONITE_INGOT = registerItem("resonite_ingot");
     public static final RegistryObject<Item> RESONITE_NUGGET = registerItem("resonite_nugget");
     public static final RegistryObject<Item> RESONITE_CRYSTAL_ALLOY_INGOT = registerItem("resonite_crystal_alloy_ingot");
-    public static final RegistryObject<Item> EMBER_POWDER = registerItem("ember_powder");
+    public static final RegistryObject<Item> EMBER_POWDER = registerItem("ember_powder",
+                    props -> new TooltipItemBase(props,
+                            new TooltipItemBase.TooltipLine("ember_powder.tooltip", ChatFormatting.GRAY)
+                    ));
 
     public static final RegistryObject<Item> KNOWLEDGE_CRYSTAL =
             ITEMS.register("knowledge_crystal",

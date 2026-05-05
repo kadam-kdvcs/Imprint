@@ -51,6 +51,7 @@ public class ModCreativeModeTabs {
                                 output.accept(ModBlocks.EXPERIENCE_VENT.get());
                                 output.accept(ModBlocks.DEPLETED_KNOWLEDGE_STONE.get());
                                 output.accept(ModBlocks.ACCELERATOR.get());
+                                output.accept(ModBlocks.STRUCTURE_INTERFACE_NODE.get());
                                 output.accept(ModFluids.EXPERIENCE_BUCKET.get());
                                 output.accept(ModItems.INSIGHT_WAND.get());
 

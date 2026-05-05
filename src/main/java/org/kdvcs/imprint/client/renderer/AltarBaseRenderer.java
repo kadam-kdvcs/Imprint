@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.client.model.data.ModelData;
 import org.kdvcs.imprint.Imprint;
-import org.kdvcs.imprint.blockentity.multiblock.AltarBaseBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.altar_base.AltarBaseBlockEntity;
 
 public class AltarBaseRenderer implements BlockEntityRenderer<AltarBaseBlockEntity> {
 

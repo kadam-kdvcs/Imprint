@@ -34,6 +34,7 @@ public class BlockLootTables extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.ALTAR_BASE.get());
         this.dropSelf(ModBlocks.AWAKENING_BOOKSHELF.get());
         this.dropSelf(ModBlocks.DEPLETED_KNOWLEDGE_STONE.get());
+        this.dropSelf(ModBlocks.STRUCTURE_INTERFACE_NODE.get());
 
     }
 

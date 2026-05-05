@@ -20,7 +20,7 @@
   "item.imprint.dormant_skeleton_imprint": "沉寂的骸骨印记",
   "item.imprint.dormant_ghast_imprint": "沉寂的恶魂印记",
   "item.imprint.dormant_creeper_imprint": "沉寂的爆裂印记",
-  "item.imprint.ember_powder": "余烬残粉",
+  "item.imprint.ember_powder": "§e余烬残粉",
   "block.imprint.knowledge_extractor": "知识采撷者",
   "be.title.knowledge_extractor": "知识采撷者",
   "fluid_type.imprint.experience_fluid": "知识",
@@ -28,8 +28,8 @@
   "tooltip.imprint.knowledge_extractor.liquid_experience": "知识：%s / %s mB",
   "tooltip.imprint.knowledge_extractor.glass_bottle": "玻璃瓶：消耗 250 mB → 附魔之瓶",
   "tooltip.imprint.knowledge_extractor.bucket": "桶：消耗 1000 mB → 知识桶",
-  "block.imprint.experience_vent": "知识方石",
-  "block.imprint.accelerator": "效率增幅模块",
+  "block.imprint.experience_vent": "§e知识方石",
+  "block.imprint.accelerator": "§e效率增幅模块",
   "suffix.imprint.standard": "（标准）",
   "suffix.imprint.multiplier": "（%sx）",
 
@@ -133,11 +133,11 @@
   "tooltip.imprint.knowledge_crystal.repair_value": "修复值：%s",
 
   "block.imprint.scholarly_insight_court": "学识参悟之庭",
-  "block.imprint.altar_base": "庭心基座",
+  "block.imprint.altar_base": "§d庭心基座",
 
-  "block.imprint.awakening_bookshelf": "启知书架",
+  "block.imprint.awakening_bookshelf": "§b启知书架",
 
-  "item.imprint.insight_wand": "启悟法杖",
+  "item.imprint.insight_wand": "§d启悟法杖",
   "tooltip.imprint.insight_wand": "用于启动学识参悟之庭的仪式。",
 
   "block.imprint.depleted_knowledge_stone": "枯竭的知识方石",
@@ -147,5 +147,11 @@
 
   "imprint.scholarly_insight_court.warning": "§5有什么东西正在被强行抽取……但似乎并不是知识",
 
-  "message.imprint.altar_base.caster_left": "§c你的灵魂被撕开了一道裂口..."
+  "message.imprint.altar_base.caster_left": "§c你的灵魂被撕开了一道裂口...",
+
+  "ember_powder.tooltip": "知识已逝，但仍有余温在低语。",
+
+  "block.imprint.structure_interface_node": "结构通用接口",
+  "message.imprint.structure_interface.mode": "接口模式: %s",
+  "screen.imprint.structure_interface_node.mode": "模式: %s"
 }

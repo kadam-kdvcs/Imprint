@@ -30,7 +30,8 @@ public class BlockTagGenerator extends BlockTagsProvider {
                         ModBlocks.SCHOLARLY_INSIGHT_COURT.get(),
                         ModBlocks.ALTAR_BASE.get(),
                         ModBlocks.AWAKENING_BOOKSHELF.get(),
-                        ModBlocks.DEPLETED_KNOWLEDGE_STONE.get());
+                        ModBlocks.DEPLETED_KNOWLEDGE_STONE.get(),
+                        ModBlocks.STRUCTURE_INTERFACE_NODE.get());
 
         this.tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(ModBlocks.KNOWLEDGE_CRYSTAL.get(),
@@ -44,7 +45,8 @@ public class BlockTagGenerator extends BlockTagsProvider {
                         ModBlocks.EXPERIENCE_VENT.get(),
                         ModBlocks.DEPLETED_KNOWLEDGE_STONE.get(),
                         ModBlocks.ACCELERATOR.get(),
-                        ModBlocks.SCHOLARLY_INSIGHT_COURT.get());
+                        ModBlocks.SCHOLARLY_INSIGHT_COURT.get(),
+                        ModBlocks.STRUCTURE_INTERFACE_NODE.get());
 
     }
 

@@ -15,6 +15,7 @@ import org.kdvcs.imprint.client.renderer.KnowledgeExtractorRenderer;
 import org.kdvcs.imprint.container.screen.ImprintCondenserScreen;
 import org.kdvcs.imprint.container.screen.KnowledgeCrystalScreen;
 import org.kdvcs.imprint.container.screen.KnowledgeExtractorScreen;
+import org.kdvcs.imprint.container.screen.StructureInterfaceNodeScreen;
 import org.kdvcs.imprint.init.ModBlockEntities;
 import org.kdvcs.imprint.init.ModMenuTypes;
 
@@ -38,6 +39,10 @@ public class ClientModEvents {
         MenuScreens.register(
                 ModMenuTypes.KNOWLEDGE_CRYSTAL_MENU.get(),
                 KnowledgeCrystalScreen::new
+        );
+        MenuScreens.register(
+                ModMenuTypes.STRUCTURE_INTERFACE_NODE_MENU.get(),
+                StructureInterfaceNodeScreen::new
         );
     }
 

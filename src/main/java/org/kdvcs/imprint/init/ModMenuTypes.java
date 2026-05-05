@@ -12,12 +12,18 @@ import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.container.menu.ImprintCondenserMenu;
 import org.kdvcs.imprint.container.menu.KnowledgeCrystalMenu;
 import org.kdvcs.imprint.container.menu.KnowledgeExtractorMenu;
+import org.kdvcs.imprint.container.menu.StructureInterfaceNodeMenu;
 
 public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(ForgeRegistries.MENU_TYPES, Imprint.MODID);
 
     //region
+    public static final RegistryObject<MenuType<StructureInterfaceNodeMenu>>
+            STRUCTURE_INTERFACE_NODE_MENU =
+            registerMenuType("structure_interface_node_menu",
+                    StructureInterfaceNodeMenu::new);
+
     public static final RegistryObject<MenuType<ImprintCondenserMenu>>
             IMPRINT_CONDENSER_MENU =
             registerMenuType("imprint_condenser_menu",

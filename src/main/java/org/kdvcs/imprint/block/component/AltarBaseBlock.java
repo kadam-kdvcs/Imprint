@@ -19,7 +19,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 import org.kdvcs.imprint.block.machine.base.AbstractMultiblockMachineBlock;
-import org.kdvcs.imprint.blockentity.multiblock.AltarBaseBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.altar_base.AltarBaseBlockEntity;
 import org.kdvcs.imprint.init.ModBlockEntities;
 
 public class AltarBaseBlock extends AbstractMultiblockMachineBlock {

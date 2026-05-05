@@ -2,7 +2,7 @@ package org.kdvcs.imprint.ritual;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import org.kdvcs.imprint.blockentity.multiblock.AltarBaseBlockEntity;
+import org.kdvcs.imprint.blockentity.multiblock.altar_base.AltarBaseBlockEntity;
 
 public final class RitualProtectionManager {
 

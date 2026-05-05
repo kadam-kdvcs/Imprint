@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "imprint:block/structure_interface_node"
+    },
+    "formed=true": {
+      "model": "imprint:block/structure_interface_node"
+    }
+  }
+}

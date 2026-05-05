@@ -13,6 +13,8 @@ import net.minecraftforge.items.IItemHandler;
 import org.kdvcs.imprint.block.machine.base.AbstractMultiblockMachineBlock;
 import org.kdvcs.imprint.init.ModBlocks;
 
+import static net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
+
 public abstract class AbstractMultiblockMachineBlockEntity extends BlockEntity {
 
     protected boolean formed = false;

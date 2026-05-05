@@ -13,6 +13,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import org.kdvcs.imprint.block.machine.base.AbstractMultiblockMachineBlock;
+import org.kdvcs.imprint.blockentity.interface_node.InterfaceMode;
+import org.kdvcs.imprint.blockentity.interface_node.StructureInterfaceNodeBlockEntity;
 import org.kdvcs.imprint.blockentity.multiblock.KnowledgeExtractorBlockEntity;
 import org.kdvcs.imprint.client.ClientModelEvents;
 import org.kdvcs.imprint.client.sound.ClientKnowledgeExtractorSoundManager;
@@ -22,6 +24,8 @@ public class KnowledgeExtractorRenderer implements BlockEntityRenderer<Knowledge
 
     private final BlockRenderDispatcher blockRenderer;
     private final BakedModel ventModel;
+    private final BakedModel inputInterfaceModel;
+    private final BakedModel outputInterfaceModel;
 
     public KnowledgeExtractorRenderer(BlockEntityRendererProvider.Context context) {
         this.blockRenderer = context.getBlockRenderDispatcher();
@@ -29,6 +33,14 @@ public class KnowledgeExtractorRenderer implements BlockEntityRenderer<Knowledge
         this.ventModel = Minecraft.getInstance()
                 .getModelManager()
                 .getModel(ClientModelEvents.EXPERIENCE_VENT_OVERLAY);
+
+        this.inputInterfaceModel = Minecraft.getInstance()
+                .getModelManager()
+                .getModel(ClientModelEvents.KNOWLEDGE_EXTRACTOR_INPUT_OVERLAY);
+
+        this.outputInterfaceModel = Minecraft.getInstance()
+                .getModelManager()
+                .getModel(ClientModelEvents.KNOWLEDGE_EXTRACTOR_OUTPUT_OVERLAY);
     }
 
     @Override
@@ -76,6 +88,7 @@ public class KnowledgeExtractorRenderer implements BlockEntityRenderer<Knowledge
         }
 
         renderVentOverlay(be, poseStack, buffer, packedOverlay);
+        renderInterfaceOverlay(be, poseStack, buffer, packedOverlay);
     }
 
     private void renderVentOverlay(
@@ -100,6 +113,51 @@ public class KnowledgeExtractorRenderer implements BlockEntityRenderer<Knowledge
                         buffer.getBuffer(RenderType.cutout()),
                         be.getBlockState(),
                         ventModel,
+                        1f, 1f, 1f,
+                        0x00F000F0,
+                        packedOverlay
+                );
+            } finally {
+                poseStack.popPose();
+            }
+        }
+    }
+
+
+    private void renderInterfaceOverlay(
+            KnowledgeExtractorBlockEntity be,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int packedOverlay
+    ) {
+        if (be.getLevel() == null) {
+            return;
+        }
+
+        for (BlockPos offset : be.getRotatedInterfaceOffsets()) {
+            BlockPos interfaceWorldPos = be.getBlockPos().offset(offset);
+
+            if (!(be.getLevel().getBlockEntity(interfaceWorldPos) instanceof StructureInterfaceNodeBlockEntity node)) {
+                continue;
+            }
+
+            BakedModel model = node.getMode() == InterfaceMode.INPUT
+                    ? inputInterfaceModel
+                    : outputInterfaceModel;
+
+            poseStack.pushPose();
+            try {
+                poseStack.translate(
+                        offset.getX(),
+                        offset.getY(),
+                        offset.getZ()
+                );
+
+                blockRenderer.getModelRenderer().renderModel(
+                        poseStack.last(),
+                        buffer.getBuffer(RenderType.cutout()),
+                        be.getBlockState(),
+                        model,
                         1f, 1f, 1f,
                         0x00F000F0,
                         packedOverlay

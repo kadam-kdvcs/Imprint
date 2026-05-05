@@ -13,6 +13,7 @@ import org.kdvcs.imprint.Imprint;
 import org.kdvcs.imprint.block.component.AltarBaseBlock;
 import org.kdvcs.imprint.block.component.KnowledgeCrystalBlock;
 import org.kdvcs.imprint.block.component.ScholarlyInsightCourtBlock;
+import org.kdvcs.imprint.block.interface_node.StructureInterfaceNodeBlock;
 import org.kdvcs.imprint.block.machine.FormedStructurePlaceholderBlock;
 import org.kdvcs.imprint.block.machine.ImprintCondenserBlock;
 import org.kdvcs.imprint.block.machine.KnowledgeExtractorBlock;
@@ -63,6 +64,9 @@ public class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .strength(2f)
                     ));
+
+    public static final RegistryObject<Block> STRUCTURE_INTERFACE_NODE =
+            registerBlock("structure_interface_node", StructureInterfaceNodeBlock::new);
 
     public static final RegistryObject<Block> KNOWLEDGE_CRYSTAL =
             registerBlockWithoutItem("knowledge_crystal", KnowledgeCrystalBlock::new);

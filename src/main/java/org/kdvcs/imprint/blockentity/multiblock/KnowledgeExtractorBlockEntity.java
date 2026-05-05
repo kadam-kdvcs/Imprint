@@ -35,6 +35,7 @@ import org.kdvcs.imprint.blockentity.base.AbstractMultiblockMachineBlockEntity;
 import org.kdvcs.imprint.blockentity.base.MultiblockCheckResult;
 import org.kdvcs.imprint.blockentity.base.MultiblockStructure;
 import org.kdvcs.imprint.blockentity.component.system.KnowledgeCrystalRepairRules;
+import org.kdvcs.imprint.blockentity.interface_node.StructureInterfaceNodeBlockEntity;
 import org.kdvcs.imprint.blockentity.multiblock.system.KnowledgeExtractorCrystalEnergySystem;
 import org.kdvcs.imprint.blockentity.multiblock.system.KnowledgeExtractorVentSystem;
 import org.kdvcs.imprint.container.menu.KnowledgeExtractorMenu;
@@ -89,6 +90,7 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
     private final Set<BlockPos> ventOffsets = new HashSet<>();
     private final Map<BlockPos, BlockState> moduleStates = new HashMap<>();
+    private final Set<BlockPos> interfaceOffsets = new HashSet<>();
 
     private final KnowledgeExtractorCrystalEnergySystem crystalEnergySystem =
             new KnowledgeExtractorCrystalEnergySystem(this);
@@ -109,6 +111,15 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
             return slot == INPUT && stack.is(Items.ENCHANTED_BOOK);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (slot != OUTPUT) {
+                return ItemStack.EMPTY;
+            }
+
+            return super.extractItem(slot, amount, simulate);
         }
     };
 
@@ -278,7 +289,9 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         ItemStack result = recipe.getDynamicResult(input);
         int producedExperience = recipe.getExperienceAmount(input);
 
-        itemHandler.extractItem(INPUT, 1, false);
+        ItemStack remainingInput = input.copy();
+        remainingInput.shrink(1);
+        itemHandler.setStackInSlot(INPUT, remainingInput);
 
         ItemStack currentOutput = itemHandler.getStackInSlot(OUTPUT);
 
@@ -301,6 +314,7 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
     private void scanModules() {
         ventCount = 0;
         ventOffsets.clear();
+        interfaceOffsets.clear();
         moduleStates.clear();
 
         scanAccelerators();
@@ -321,6 +335,29 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
                 moduleStates.put(offset, state);
             } else if (state.is(ModBlocks.ACCELERATOR.get())) {
                 moduleStates.put(offset, state);
+            } else if (state.is(ModBlocks.STRUCTURE_INTERFACE_NODE.get())) {
+                interfaceOffsets.add(offset);
+                moduleStates.put(offset, state);
+
+                BlockEntity be = level.getBlockEntity(pos);
+                if (be instanceof StructureInterfaceNodeBlockEntity node) {
+                    node.setControllerPos(worldPosition);
+                }
+            }
+        }
+    }
+
+    private void clearInterfaceNodes() {
+        if (level == null || level.isClientSide()) {
+            return;
+        }
+
+        for (BlockPos offset : interfaceOffsets) {
+            BlockPos pos = worldPosition.offset(rotateOffset(offset));
+            BlockEntity blockEntity = level.getBlockEntity(pos);
+
+            if (blockEntity instanceof StructureInterfaceNodeBlockEntity node) {
+                node.clearControllerPos();
             }
         }
     }
@@ -337,6 +374,16 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         for (var entry : STRUCTURE.blocks().entrySet()) {
             BlockPos pos = worldPosition.offset(rotateOffset(entry.getKey()));
             BlockState currentState = level.getBlockState(pos);
+
+            if (currentState.is(ModBlocks.STRUCTURE_INTERFACE_NODE.get())) {
+                BlockEntity blockEntity = level.getBlockEntity(pos);
+
+                if (blockEntity instanceof StructureInterfaceNodeBlockEntity node) {
+                    node.setControllerPos(worldPosition);
+                }
+
+                continue;
+            }
 
             if (!currentState.is(ModBlocks.FORMED_STRUCTURE_PLACEHOLDER.get())) {
                 level.setBlock(
@@ -384,9 +431,15 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
             BlockPos pos = worldPosition.offset(rotateOffset(entry.getKey()));
             BlockState state = level.getBlockState(pos);
 
-            if (!state.is(ModBlocks.FORMED_STRUCTURE_PLACEHOLDER.get())) {
-                return false;
+            if (state.is(ModBlocks.FORMED_STRUCTURE_PLACEHOLDER.get())) {
+                continue;
             }
+
+            if (isModuleSlot(entry.getKey()) && state.is(ModBlocks.STRUCTURE_INTERFACE_NODE.get())) {
+                continue;
+            }
+
+            return false;
         }
 
         return true;
@@ -448,12 +501,14 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
     @Override
     protected void onStructureBroken() {
+        clearInterfaceNodes();
         restoreStructureBlocks();
 
         setWorking(false);
         formed = false;
 
         ventOffsets.clear();
+        interfaceOffsets.clear();
         moduleStates.clear();
         ventCount = 0;
         acceleratorCount = 0;
@@ -565,6 +620,10 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
                     continue;
                 }
 
+                if (isModuleSlot(offset) && actualState.is(ModBlocks.STRUCTURE_INTERFACE_NODE.get())) {
+                    continue;
+                }
+
                 return new MultiblockCheckResult(false, offset, expected, actual);
             }
 
@@ -576,6 +635,10 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
                 if (actualState.is(ModBlocks.ACCELERATOR.get())) {
                     tempAccel++;
+                    continue;
+                }
+
+                if (actualState.is(ModBlocks.STRUCTURE_INTERFACE_NODE.get())) {
                     continue;
                 }
             }
@@ -648,6 +711,14 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         }
         tag.put("VentOffsets", vents);
 
+        CompoundTag interfaces = new CompoundTag();
+        int ii = 0;
+        for (BlockPos pos : interfaceOffsets) {
+            interfaces.putIntArray("i" + ii, new int[]{pos.getX(), pos.getY(), pos.getZ()});
+            ii++;
+        }
+        tag.put("InterfaceOffsets", interfaces);
+
         CompoundTag modulesTag = new CompoundTag();
         int mi = 0;
         for (var entry : moduleStates.entrySet()) {
@@ -662,8 +733,8 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
             modulesTag.put("m" + mi, entryTag);
             mi++;
         }
-
         tag.put("ModuleStates", modulesTag);
+
     }
 
     @Override
@@ -693,6 +764,19 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
 
                 if (arr.length >= 3) {
                     ventOffsets.add(new BlockPos(arr[0], arr[1], arr[2]));
+                }
+            }
+        }
+
+        interfaceOffsets.clear();
+        if (tag.contains("InterfaceOffsets")) {
+            CompoundTag interfaces = tag.getCompound("InterfaceOffsets");
+
+            for (String key : interfaces.getAllKeys()) {
+                int[] arr = interfaces.getIntArray(key);
+
+                if (arr.length >= 3) {
+                    interfaceOffsets.add(new BlockPos(arr[0], arr[1], arr[2]));
                 }
             }
         }
@@ -742,12 +826,14 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         }
 
         if (formed || hasAnyStructurePlaceholder()) {
+            clearInterfaceNodes();
             restoreStructureBlocks();
 
             formed = false;
             working = false;
 
             ventOffsets.clear();
+            interfaceOffsets.clear();
             moduleStates.clear();
             ventCount = 0;
             acceleratorCount = 0;
@@ -787,6 +873,16 @@ public class KnowledgeExtractorBlockEntity extends AbstractMultiblockMachineBloc
         Set<BlockPos> result = new HashSet<>();
 
         for (BlockPos offset : ventOffsets) {
+            result.add(rotateOffset(offset));
+        }
+
+        return result;
+    }
+
+    public Set<BlockPos> getRotatedInterfaceOffsets() {
+        Set<BlockPos> result = new HashSet<>();
+
+        for (BlockPos offset : interfaceOffsets) {
             result.add(rotateOffset(offset));
         }
 
